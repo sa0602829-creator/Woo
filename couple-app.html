@@ -1841,6 +1841,8 @@ function init() {
   if (!state.letters) state.letters = [];
   if (!state.moods) state.moods = [];
   if (!state.notifications) state.notifications = [];
+  if (!state.coupons) state.coupons = [];
+  saveState();
   document.getElementById('my-code').textContent = state.myCode;
   const today = new Date().toISOString().split('T')[0];
   document.getElementById('sched-date').value = today;
