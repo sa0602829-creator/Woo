@@ -1,0 +1,3484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="🤎🤎🤎">
+<meta name="theme-color" content="#1a0a0a">
+<title>🤎🤎🤎</title>
+
+<style>
+  :root {
+    --bg: #2c1f14;
+    --bg2: #3a2a1c;
+    --surface: #4a3526;
+    --surface2: #5a4232;
+    --border: #6b5040;
+    --accent: #c8956a;
+    --accent2: #e8b898;
+    --accent3: #a87550;
+    --text: #fff8f0;
+    --text2: #e0c8b0;
+    --text3: #b09070;
+    --gold: #d4a84b;
+    --mint: #8ecfb8;
+    --radius: 18px;
+    --radius-sm: 10px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen {
+    display: none;
+    min-height: 100vh;
+    padding-bottom: 90px;
+    animation: fadeIn 0.3s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== ONBOARDING ===== */
+  #screen-onboarding {
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 30px;
+    text-align: center;
+    background: var(--bg);
+  }
+
+  .onboarding-title {
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .onboarding-sub {
+    font-size: 14px;
+    color: var(--text3);
+    margin-bottom: 48px;
+    letter-spacing: 2px;
+  }
+
+  .onboarding-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    width: 100%;
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .onboarding-card h3 {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .input-field {
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+    display: block;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    margin-bottom: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-field:focus { border-color: var(--accent); }
+  .input-field::placeholder { color: var(--text3); }
+
+  .code-display {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .code-display .code { 
+    font-size: 22px; 
+    letter-spacing: 8px;
+    font-weight: 600;
+    color: var(--accent2);
+  }
+  .code-display button {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: var(--text3);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 13px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary:active { transform: scale(0.98); background: var(--accent3); }
+
+  .btn-secondary {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    color: var(--text2);
+    font-size: 14px;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 6px;
+  }
+  .btn-secondary:active { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    padding: 60px 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .app-header .logo {
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    font-size: 22px;
+    color: var(--text);
+  }
+
+  .header-couple {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+  }
+  .header-couple .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--mint);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .header-couple span { font-size: 12px; color: var(--text2); }
+
+  /* ===== HOME SCREEN ===== */
+  .home-hero {
+    margin: 0 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: var(--bg);
+    border-radius: 50%;
+  }
+
+  .hero-dday-label {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .hero-dday-name {
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    font-size: 24px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .hero-dday-count {
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--accent2);
+    line-height: 1;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-dday-sub {
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  .hero-photo {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    object-fit: cover;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+
+  /* Section */
+  .section {
+    padding: 0 20px;
+    margin-bottom: 28px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    font-weight: 500;
+  }
+
+  .section-action {
+    font-size: 12px;
+    color: var(--accent2);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  }
+
+  /* Schedule cards */
+  .schedule-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .schedule-card:active { border-color: var(--accent); }
+
+  .schedule-date-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 40px;
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 8px 6px;
+    border: 1px solid var(--border);
+  }
+  .schedule-date-box .month { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+  .schedule-date-box .day { font-size: 20px; font-weight: 700; color: var(--accent2); line-height: 1.1; }
+
+  .schedule-info { flex: 1; }
+  .schedule-info .title { font-size: 15px; color: var(--text); margin-bottom: 4px; font-weight: 500; }
+  .schedule-info .meta { font-size: 12px; color: var(--text3); }
+
+  .schedule-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+  .tag-shared { background: rgba(109,191,168,0.15); color: var(--mint); border: 1px solid rgba(109,191,168,0.3); }
+  .tag-private { background: rgba(90,60,60,0.3); color: var(--text3); border: 1px solid var(--border); }
+  .tag-received { background: rgba(212,168,75,0.15); color: var(--gold); border: 1px solid rgba(212,168,75,0.3); }
+
+  .schedule-share-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: var(--text3);
+    font-size: 11px;
+    cursor: pointer;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .schedule-share-btn.shared {
+    border-color: var(--mint);
+    color: var(--mint);
+    background: rgba(109,191,168,0.1);
+  }
+
+  /* D-Day list */
+  .dday-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .dday-scroll::-webkit-scrollbar { display: none; }
+
+  .dday-card {
+    min-width: 140px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .dday-card.featured {
+    border-color: rgba(232,96,74,0.4);
+    background: var(--surface);
+  }
+
+  .dday-card .dday-emoji { font-size: 24px; margin-bottom: 10px; }
+  .dday-card .dday-name { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+  .dday-card .dday-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent2);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .dday-card .dday-type { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+  /* ===== MOOD ===== */
+  .mood-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 6px;
+    font-size: 26px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    transition: all 0.2s;
+    line-height: 1;
+  }
+  .mood-btn.selected { border-color: var(--accent); background: rgba(200,149,106,0.25); transform: scale(1.12); }
+  .mood-btn:active { transform: scale(0.92); }
+
+  /* ===== LETTER ===== */
+  .letter-card {
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 12px;
+    position: relative;
+    border: 1px solid var(--border);
+  }
+  .letter-card .letter-from { font-size: 11px; color: var(--text3); margin-bottom: 10px; letter-spacing: 1px; }
+  .letter-card .letter-preview { font-size: 14px; line-height: 1.6; }
+  .letter-card .letter-time { font-size: 10px; color: var(--text3); margin-top: 10px; }
+  .letter-card .letter-unread { 
+    position: absolute; top: 14px; right: 14px;
+    width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
+  }
+
+  /* ===== NOTIF ===== */
+  .notif-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .notif-item .notif-icon { font-size: 22px; flex-shrink: 0; }
+  .notif-item .notif-text { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .notif-item .notif-time { font-size: 11px; color: var(--text3); margin-top: 3px; }
+  .notif-item.unread { background: rgba(200,149,106,0.05); border-radius: 10px; padding: 14px 10px; margin-bottom: 4px; }
+
+  .dday-add-btn {
+    min-width: 80px;
+    height: 100%;
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    color: var(--text3);
+    font-size: 12px;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    flex-shrink: 0;
+  }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: rgba(44,31,20,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 12px 0 28px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    z-index: 100;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 6px 0;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .nav-icon { font-size: 22px; line-height: 1; transition: transform 0.2s; }
+  .nav-label { font-size: 10px; color: var(--text3); letter-spacing: 0.5px; }
+
+  .nav-item.active .nav-label { color: var(--accent2); }
+  .nav-item.active .nav-icon { transform: scale(1.1); }
+
+  .nav-badge {
+    position: absolute;
+    top: 2px; right: calc(50% - 20px);
+    background: var(--accent);
+    color: white;
+    font-size: 9px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  /* ===== FAB ===== */
+  .fab {
+    position: fixed;
+    bottom: 90px;
+    right: max(20px, calc(50vw - 215px + 20px));
+    width: 56px;
+    height: 56px;
+    background: var(--accent);
+    border-radius: 18px;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(232,96,74,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99;
+    transition: all 0.2s;
+  }
+  .fab:active { transform: scale(0.92); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg2);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    border-top: 1px solid var(--border);
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 16px 20px 36px;
+    max-height: 85vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .modal-handle {
+    width: 36px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+  }
+
+  .modal-title {
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .form-group { margin-bottom: 10px; width: 100%; overflow: hidden; }
+
+  /* 일정 입력 통일 스타일 */
+  .si {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: 42px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: -apple-system, sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .si:focus { border-color: var(--accent); }
+  .si::placeholder { color: var(--text3); }
+  .form-label {
+    display: block;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .textarea-field {
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    outline: none;
+    resize: none;
+    height: 42px;
+    transition: border-color 0.2s;
+  }
+  .textarea-field:focus { border-color: var(--accent); }
+  .textarea-field::placeholder { color: var(--text3); }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .toggle-label { font-size: 14px; color: var(--text2); }
+
+  .toggle {
+    width: 46px;
+    height: 26px;
+    background: var(--border);
+    border-radius: 13px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle.on { background: var(--accent); }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 20px; height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: left 0.2s;
+  }
+  .toggle.on::after { left: 23px; }
+
+  /* Share screen */
+  .shared-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .shared-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .shared-info { flex: 1; }
+  .shared-info .name { font-size: 14px; color: var(--text); margin-bottom: 3px; font-weight: 500; }
+  .shared-info .time { font-size: 11px; color: var(--text3); }
+
+  .shared-actions { display: flex; gap: 6px; }
+  .btn-accept {
+    background: var(--mint);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--bg);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  }
+  .btn-decline {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text3);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  }
+
+  /* Settings */
+  .settings-section {
+    margin: 0 20px 24px;
+  }
+
+  .settings-title {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .settings-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .settings-row:first-of-type { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+  .settings-row:last-of-type { border-radius: 0 0 var(--radius-sm) var(--radius-sm); margin-bottom: 0; }
+  .settings-row:only-child { border-radius: var(--radius-sm); }
+  .settings-row:active { border-color: var(--accent); }
+  .settings-row-label { font-size: 14px; color: var(--text2); }
+  .settings-row-value { font-size: 13px; color: var(--text3); }
+
+  .couple-connected {
+    background: var(--surface);
+    border: 1px solid rgba(232,96,74,0.3);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 0 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .couple-avatars {
+    display: flex;
+    position: relative;
+    width: 70px;
+    flex-shrink: 0;
+  }
+
+  .couple-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--bg2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .couple-avatar:last-child {
+    position: absolute;
+    left: 24px;
+  }
+
+  .couple-info { flex: 1; }
+  .couple-info h3 { font-size: 15px; color: var(--text); margin-bottom: 3px; font-weight: 500; }
+  .couple-info p { font-size: 12px; color: var(--text3); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--text);
+    z-index: 300;
+    opacity: 0;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text3);
+  }
+  .empty-state .emoji { font-size: 36px; margin-bottom: 12px; }
+  .empty-state p { font-size: 13px; line-height: 1.6; }
+
+  /* ICS download button */
+  .ics-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: var(--text3);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .ics-btn:active { border-color: var(--accent2); color: var(--accent2); }
+
+  /* Photo upload area */
+  .photo-upload {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text3);
+    font-size: 13px;
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-upload img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-upload input { display: none; }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 20px 20px;
+  }
+
+  .screen-title {
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    font-size: 28px;
+    padding: 0 24px;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  /* PIN LOCK */
+  .pin-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: transparent;
+    transition: all 0.15s;
+  }
+  .pin-dot.filled { background: var(--accent2); border-color: var(--accent2); }
+  .pin-dot.error { background: var(--accent); border-color: var(--accent); animation: shake 0.3s ease; }
+
+  .pin-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    transition: all 0.1s;
+  }
+  .pin-btn:active { background: var(--border); transform: scale(0.95); }
+  .pin-del { color: var(--text3); }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+
+  .emoji-pick {
+    width: 48px; height: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .emoji-pick:active { background: var(--accent); transform: scale(0.9); }
+
+
+  /* ===== CALENDAR ===== */
+  #screen-schedule {
+    background: var(--bg);
+  }
+  .cal-wrapper {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .cal-month-label {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .cal-nav {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 36px; height: 36px;
+    color: var(--text2);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cal-grid-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 6px;
+  }
+  .cal-grid-header div {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text2);
+    padding: 6px 0;
+    font-weight: 600;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px 0;
+  }
+  .cal-cell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s;
+  }
+  .cal-cell:active { background: var(--bg2); }
+  .cal-cell .cal-day {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .cal-cell.today .cal-day {
+    color: var(--accent2);
+    font-weight: 800;
+  }
+  .cal-cell.today {
+    background: var(--surface2);
+    border: 1.5px solid var(--accent2);
+  }
+  .cal-cell.selected {
+    background: var(--accent);
+  }
+  .cal-cell.selected .cal-day {
+    color: #fff;
+    font-weight: 800;
+  }
+  .cal-cell.sunday .cal-day { color: #f08080; }
+  .cal-cell.saturday .cal-day { color: #90b8f0; }
+  .cal-cell.other-month .cal-day { color: var(--text3); opacity: 0.35; }
+  .cal-dot-row {
+    display: flex;
+    gap: 2px;
+    margin-top: 2px;
+    justify-content: center;
+  }
+  .cal-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent2);
+  }
+  .cal-dot.shared { background: var(--mint); }
+  .cal-cell.selected .cal-dot { background: white; }
+  .cal-cell.in-range {
+    background: rgba(200,149,106,0.2);
+    border-radius: 0;
+    margin: 0;
+  }
+  .cal-cell.range-start {
+    background: var(--accent);
+    border-radius: 10px 0 0 10px;
+    margin: 0;
+  }
+  .cal-cell.range-start .cal-day { color: white; font-weight: 800; }
+  .cal-cell.range-end {
+    background: var(--accent);
+    border-radius: 0 10px 10px 0;
+    margin: 0;
+  }
+  .cal-cell.range-end .cal-day { color: white; font-weight: 800; }
+  .cal-cell.range-start.range-end {
+    border-radius: 10px;
+  }
+
+
+  /* ===== BOARD ===== */
+  .post-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px 10px;
+  }
+  .post-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+  .post-meta { flex: 1; }
+  .post-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .post-time { font-size: 11px; color: var(--text3); margin-top: 1px; }
+  .post-delete {
+    background: none; border: none;
+    color: var(--text3); font-size: 16px; cursor: pointer; padding: 4px;
+  }
+  .post-content {
+    font-size: 14px; color: var(--text);
+    padding: 0 16px 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .post-images {
+    display: grid;
+    gap: 2px;
+  }
+  .post-images.single img { width: 100%; max-height: 280px; object-fit: cover; }
+  .post-images.multi { grid-template-columns: repeat(2, 1fr); }
+  .post-images.multi img { width: 100%; height: 160px; object-fit: cover; }
+  .post-images img { cursor: pointer; }
+  .post-footer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .post-action-btn {
+    display: flex; align-items: center; gap: 5px;
+    background: none; border: none;
+    color: var(--text3); font-size: 13px;
+    cursor: pointer; font-family: -apple-system, sans-serif;
+    transition: color 0.15s;
+  }
+  .post-action-btn.liked { color: #f08080; }
+  .post-action-btn:active { color: var(--accent2); }
+
+  /* Image viewer */
+  .img-viewer {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .img-viewer.open { display: flex; }
+  .img-viewer img { max-width: 100%; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+  .img-viewer-close {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(255,255,255,0.15); border: none; border-radius: 50%;
+    width: 40px; height: 40px; color: white; font-size: 20px; cursor: pointer;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING -->
+<div id="screen-onboarding" class="screen active">
+  
+  <div class="onboarding-title">🤎🤎🤎</div>
+  <div class="onboarding-sub">COUPLE CALENDAR</div>
+
+  <div class="onboarding-card">
+    <h3>내 정보 입력</h3>
+    <input class="input-field" id="my-name" type="text" placeholder="이름을 입력하세요" maxlength="10">
+    <div style="margin-bottom: 10px; font-size: 12px; color: var(--text3)">나의 연결 코드</div>
+    <div class="code-display">
+      <span class="code" id="my-code">------</span>
+      <button onclick="copyCode()">복사</button>
+    </div>
+  </div>
+
+  <div class="onboarding-card">
+    <h3>파트너 연결 (선택)</h3>
+    <input class="input-field" id="partner-code-input" type="text" placeholder="파트너 코드 입력" maxlength="6" style="letter-spacing: 4px; text-transform: uppercase">
+    <input class="input-field" id="partner-name" type="text" placeholder="파트너 이름 (선택사항)">
+    <button class="btn-primary" onclick="connectPartner()">파트너 연결하기</button>
+  </div>
+
+  <button class="btn-secondary" onclick="startAlone()">나중에 연결하기</button>
+</div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen">
+  <div class="app-header">
+    <div class="logo" id="header-date"></div>
+    <div class="header-couple" id="couple-indicator" style="display:none">
+      <div class="dot"></div>
+      <span id="couple-label">연결됨</span>
+    </div>
+  </div>
+
+  <!-- Hero D-Day -->
+  <div class="home-hero" id="home-hero">
+    <div class="hero-dday-label">대표 기념일</div>
+    <div class="hero-dday-name" id="hero-name">우리가 만난 날</div>
+    <div class="hero-dday-count" id="hero-count">+0</div>
+    <div class="hero-dday-sub" id="hero-sub">등록된 기념일이 없어요</div>
+    <div class="hero-photo" id="hero-photo">🤎</div>
+  </div>
+
+  <!-- 오늘의 기분 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">오늘의 기분</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px">
+        <button class="mood-btn" onclick="saveMood('😊')">😊</button>
+        <button class="mood-btn" onclick="saveMood('🥰')">🥰</button>
+        <button class="mood-btn" onclick="saveMood('😐')">😐</button>
+        <button class="mood-btn" onclick="saveMood('😢')">😢</button>
+        <button class="mood-btn" onclick="saveMood('😠')">😠</button>
+      </div>
+      <div id="today-mood-display"></div>
+    </div>
+  </div>
+
+  <!-- Upcoming schedules -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">다가오는 일정</div>
+      <button class="section-action" onclick="showScreen('schedule')">전체 보기</button>
+    </div>
+    <div id="home-schedule-list">
+      <div class="empty-state">
+        <div class="emoji">📅</div>
+        <p>아직 일정이 없어요<br>+ 버튼으로 추가해 보세요</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- D-Day cards -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">D-Day</div>
+      <button class="section-action" onclick="showScreen('dday')">전체 보기</button>
+    </div>
+    <div class="dday-scroll" id="home-dday-list">
+      <button class="dday-add-btn" onclick="openDdayModal()">
+        <span style="font-size:20px">+</span>
+        <span>추가</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div id="screen-schedule" class="screen">
+  <div class="app-header">
+    <div class="logo">일정</div>
+    <button onclick="openImportModal()" style="background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:7px 14px;color:var(--text2);font-size:12px;cursor:pointer;font-family:-apple-system,sans-serif;display:flex;align-items:center;gap:5px">
+      📲 가져오기
+    </button>
+  </div>
+
+  <!-- Calendar -->
+  <div style="padding: 0 20px; margin-bottom: 20px;">
+    <div class="cal-wrapper">
+    <div class="cal-header">
+      <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+      <div class="cal-month-label" id="cal-month-label"></div>
+      <button class="cal-nav" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="cal-grid-header">
+      <div style="color:#f08080">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div style="color:#90b8f0">토</div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Selected date schedules -->
+  <div style="padding: 0 20px; margin-bottom: 10px;">
+    <div class="section-title" id="cal-selected-label" style="margin-bottom:12px;color:var(--text2)"></div>
+    <div id="schedule-list">
+      <div class="empty-state">
+        <div class="emoji">🗓️</div>
+        <p>일정을 추가해 보세요</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE -->
+<div id="screen-share" class="screen">
+  <div class="app-header">
+    <div class="logo">공유함</div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">받은 일정</div>
+    </div>
+    <div id="received-list">
+      <div class="empty-state">
+        <div class="emoji">📨</div>
+        <p>파트너로부터 받은 일정이 없어요</p>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">내가 공유한 일정</div>
+    </div>
+    <div id="sent-list">
+      <div class="empty-state">
+        <div class="emoji">📤</div>
+        <p>공유한 일정이 없어요</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D-DAY -->
+<div id="screen-dday" class="screen">
+  <div class="app-header">
+    <div class="logo">기념일</div>
+  </div>
+  <div id="dday-full-list" style="padding: 0 20px;">
+    <div class="empty-state">
+      <div class="emoji">🎉</div>
+      <p>소중한 날을 등록해 보세요</p>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="screen-settings" class="screen">
+  <div class="app-header">
+    <div class="logo">설정</div>
+  </div>
+
+  <div class="couple-connected" id="couple-settings-card">
+    <div class="couple-avatars">
+      <div class="couple-avatar" id="my-avatar-settings">🙂</div>
+      <div class="couple-avatar" id="partner-avatar-settings">🤎</div>
+    </div>
+    <div class="couple-info">
+      <h3 id="couple-names-settings">연결되지 않음</h3>
+      <p id="couple-since-settings">파트너를 연결해 보세요</p>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title">프로필</div>
+    <div class="settings-row" onclick="showEmojiModal()">
+      <span class="settings-row-label">내 프로필 이모티콘</span>
+      <span class="settings-row-value" id="my-emoji-display">🙂</span>
+    </div>
+    <div class="settings-row" onclick="showPartnerEmojiModal()">
+      <span class="settings-row-label">파트너 프로필 이모티콘</span>
+      <span class="settings-row-value" id="partner-emoji-display">🤎</span>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title">계정</div>
+    <div class="settings-row" onclick="copyCode()">
+      <span class="settings-row-label">내 연결 코드</span>
+      <span class="settings-row-value" id="my-code-settings">------</span>
+    </div>
+    <div class="settings-row" onclick="showConnectModal()">
+      <span class="settings-row-label">파트너 연결</span>
+      <span class="settings-row-value">→</span>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title">데이터</div>
+    <div class="settings-row" onclick="clearAll()">
+      <span class="settings-row-label" style="color: var(--accent)">모든 데이터 초기화</span>
+      <span class="settings-row-value">→</span>
+    </div>
+  </div>
+
+  <div style="padding: 0 20px; margin-top: 8px;">
+    <div style="font-size: 11px; color: var(--text3); text-align: center; line-height: 2;">
+      🤎🤎🤎 v1.0<br>
+      Couple Calendar PWA<br>
+      홈 화면에 추가하면 앱처럼 사용 가능해요
+    </div>
+  </div>
+</div>
+
+<!-- BOARD -->
+<div id="screen-board" class="screen">
+  <div class="app-header">
+    <div class="logo">낙서장</div>
+  </div>
+
+  <!-- Tabs -->
+  <div style="display:flex;gap:0;margin:0 20px 16px;background:var(--surface);border-radius:var(--radius-sm);padding:4px">
+    <button id="tab-posts-btn" onclick="switchBoardTab('posts')" style="flex:1;padding:9px 4px;border:none;border-radius:8px;font-size:12px;font-family:-apple-system,sans-serif;cursor:pointer;background:var(--accent);color:white;font-weight:600">📸 게시판</button>
+    <button id="tab-letters-btn" onclick="switchBoardTab('letters')" style="flex:1;padding:9px 4px;border:none;border-radius:8px;font-size:12px;font-family:-apple-system,sans-serif;cursor:pointer;background:transparent;color:var(--text3)">💌 편지</button>
+    <button id="tab-coupons-btn" onclick="switchBoardTab('coupons')" style="flex:1;padding:9px 4px;border:none;border-radius:8px;font-size:12px;font-family:-apple-system,sans-serif;cursor:pointer;background:transparent;color:var(--text3)">🎫 쿠폰함</button>
+  </div>
+
+  <!-- Posts list -->
+  <div style="padding: 0 20px;" id="board-list"></div>
+
+  <!-- Letters list -->
+  <div style="padding: 0 20px;display:none" id="letters-list"></div>
+
+  <!-- Coupons -->
+  <div style="padding: 0 20px;display:none" id="coupons-section">
+    <div style="display:flex;gap:8px;margin-bottom:18px">
+      <button id="coupon-sub-issue" onclick="switchCouponTab('issue')" style="flex:1;padding:10px;border:none;border-radius:var(--radius-sm);font-size:13px;font-family:-apple-system,sans-serif;cursor:pointer;background:var(--accent);color:white;font-weight:600">✏️ 발행하기</button>
+      <button id="coupon-sub-wallet" onclick="switchCouponTab('wallet')" style="flex:1;padding:10px;border:none;border-radius:var(--radius-sm);font-size:13px;font-family:-apple-system,sans-serif;cursor:pointer;background:var(--surface);color:var(--text3);border:1px solid var(--border)">👜 보관함</button>
+    </div>
+
+    <!-- 발행 폼 -->
+    <div id="coupon-issue-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px">
+        <div style="font-size:12px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px">쿠폰 종류 선택</div>
+        <div style="display:flex;gap:10px;margin-bottom:16px">
+          <button id="coupon-type-forgive" onclick="selectCouponType('forgive')" style="flex:1;padding:14px 8px;border-radius:12px;border:2px solid var(--accent);background:rgba(200,149,106,0.15);cursor:pointer;font-family:-apple-system,sans-serif;text-align:center">
+            <div style="font-size:28px;margin-bottom:6px">🕊️</div>
+            <div style="font-size:13px;color:var(--accent2);font-weight:600">용서권</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:3px">잘못을 용서받아요</div>
+          </button>
+          <button id="coupon-type-wish" onclick="selectCouponType('wish')" style="flex:1;padding:14px 8px;border-radius:12px;border:2px solid var(--border);background:var(--surface2);cursor:pointer;font-family:-apple-system,sans-serif;text-align:center">
+            <div style="font-size:28px;margin-bottom:6px">⭐</div>
+            <div style="font-size:13px;color:var(--text2);font-weight:600">소원권</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:3px">소원을 들어줘요</div>
+          </button>
+        </div>
+        <div style="margin-bottom:12px">
+          <div style="font-size:11px;color:var(--text3);letter-spacing:1px;margin-bottom:6px">발행 사유 *</div>
+          <textarea id="coupon-reason" class="textarea-field" placeholder="예: 늦게 답장해서 미안해 🥺" style="height:70px"></textarea>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;color:var(--text3);letter-spacing:1px;margin-bottom:6px">발행인</div>
+          <input id="coupon-issuer" class="input-field" type="text" placeholder="이름 입력">
+        </div>
+        <button onclick="issueCoupon()" class="btn-primary">🎫 쿠폰 발행하기</button>
+      </div>
+    </div>
+
+    <!-- 보관함 -->
+    <div id="coupon-wallet-panel" style="display:none">
+      <div style="display:flex;gap:10px;margin-bottom:18px">
+        <div style="flex:1;background:rgba(200,149,106,0.12);border:1px solid rgba(200,149,106,0.3);border-radius:var(--radius);padding:14px;text-align:center">
+          <div style="font-size:28px;margin-bottom:4px">🕊️</div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:4px">용서권</div>
+          <div style="font-size:28px;font-weight:700;color:var(--accent2)" id="forgive-count">0</div>
+          <div style="font-size:10px;color:var(--text3)">장</div>
+        </div>
+        <div style="flex:1;background:rgba(212,168,75,0.12);border:1px solid rgba(212,168,75,0.3);border-radius:var(--radius);padding:14px;text-align:center">
+          <div style="font-size:28px;margin-bottom:4px">⭐</div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:4px">소원권</div>
+          <div style="font-size:28px;font-weight:700;color:var(--gold)" id="wish-count">0</div>
+          <div style="font-size:10px;color:var(--text3)">장</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:10px">🕊️ 용서권</div>
+      <div id="wallet-forgive-list"></div>
+      <div style="font-size:11px;color:var(--text3);letter-spacing:2px;margin:20px 0 10px">⭐ 소원권</div>
+      <div id="wallet-wish-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="showScreen('home')" id="nav-home">
+    <div class="nav-icon">🏠</div>
+    <div class="nav-label">홈</div>
+  </div>
+  <div class="nav-item" onclick="showScreen('schedule')" id="nav-schedule">
+    <div class="nav-icon">🗓️</div>
+    <div class="nav-label">일정</div>
+  </div>
+  <div class="nav-item" onclick="showScreen('share')" id="nav-share">
+    <div class="nav-icon">💌</div>
+    <div class="nav-label">공유함</div>
+    <div class="nav-badge" id="share-badge" style="display:none">0</div>
+  </div>
+  <div class="nav-item" onclick="showScreen('board')" id="nav-board">
+    <div class="nav-icon">🖼️</div>
+    <div class="nav-label">낙서장</div>
+  </div>
+  <div class="nav-item" onclick="showScreen('settings')" id="nav-settings">
+    <div class="nav-icon">⚙️</div>
+    <div class="nav-label">설정</div>
+  </div>
+</nav>
+
+<!-- FAB -->
+<button class="fab" id="fab-btn" onclick="openAddModal()">＋</button>
+
+<!-- MODAL: Import Calendar -->
+<div class="modal-overlay" id="modal-import">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📲 아이폰 캘린더 가져오기</div>
+
+    <div style="background:var(--surface);border-radius:var(--radius-sm);padding:16px;margin-bottom:16px;border:1px solid var(--border)">
+      <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:0">
+        <div style="font-weight:600;color:var(--accent2);margin-bottom:8px">📱 아이폰 캘린더 내보내기 방법</div>
+        <div style="color:var(--text3);font-size:12px;line-height:1.8">
+          1. 아이폰 <b style="color:var(--text2)">캘린더 앱</b> 열기<br>
+          2. 하단 <b style="color:var(--text2)">캘린더</b> 탭 누르기<br>
+          3. 원하는 캘린더 옆 <b style="color:var(--text2)">ⓘ</b> 누르기<br>
+          4. <b style="color:var(--accent2)">캘린더 공유</b> → <b style="color:var(--accent2)">내보내기</b><br>
+          5. 저장된 <b style="color:var(--text2)">.ics 파일</b>을 아래에 올리기
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:16px">
+      <div style="font-size:11px;color:var(--text3);letter-spacing:1px;margin-bottom:8px">ICS 파일 선택</div>
+      <label style="display:flex;align-items:center;justify-content:center;gap:10px;background:var(--surface2);border:2px dashed var(--border);border-radius:var(--radius-sm);padding:20px;cursor:pointer" id="ics-import-label">
+        <span style="font-size:28px">📂</span>
+        <span style="font-size:13px;color:var(--text3)">파일을 탭하여 선택</span>
+        <input type="file" id="ics-file-input" accept=".ics" style="display:none" onchange="handleICSImport(this)">
+      </label>
+    </div>
+
+    <div id="import-preview" style="display:none;margin-bottom:16px">
+      <div style="font-size:11px;color:var(--text3);letter-spacing:1px;margin-bottom:8px" id="import-preview-label">불러온 일정</div>
+      <div id="import-preview-list" style="max-height:200px;overflow-y:auto"></div>
+    </div>
+
+    <button class="btn-primary" id="import-confirm-btn" style="display:none" onclick="confirmImport()">일정 가져오기</button>
+    <button class="btn-secondary" onclick="closeModal('modal-import')">닫기</button>
+  </div>
+</div>
+
+<!-- MODAL: Delete Confirm -->
+<div class="modal-overlay" id="modal-delete-confirm">
+  <div class="modal" style="padding-bottom:28px">
+    <div class="modal-handle"></div>
+    <div style="text-align:center;padding:8px 0 20px">
+      <div style="font-size:32px;margin-bottom:12px">🗑️</div>
+      <div id="delete-confirm-title" style="font-size:16px;color:var(--text);margin-bottom:6px"></div>
+      <div style="font-size:13px;color:var(--text3)">삭제하면 되돌릴 수 없어요</div>
+    </div>
+    <button id="delete-confirm-btn" style="width:100%;background:#c0504a;border:none;border-radius:10px;padding:13px;color:white;font-size:15px;font-weight:600;font-family:-apple-system,sans-serif;cursor:pointer;margin-bottom:8px">삭제</button>
+    <button onclick="closeModal('modal-delete-confirm')" class="btn-secondary">취소</button>
+  </div>
+</div>
+
+<!-- MODAL: Add Schedule -->
+<div class="modal-overlay" id="modal-schedule">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-schedule-title">새 일정 추가</div>
+
+    <div class="form-group">
+      <label class="form-label">제목 *</label>
+      <input class="si" id="sched-title" type="text" placeholder="일정 제목">
+    </div>
+    <div class="form-group">
+      <label class="form-label">시작일 *</label>
+      <input class="si" id="sched-date" type="date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">종료일 <span style="color:var(--text3);font-size:10px">(하루 이상일 때)</span></label>
+      <input class="si" id="sched-end-date" type="date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">시간</label>
+      <input class="si" id="sched-time" type="time">
+    </div>
+    <div class="form-group">
+      <label class="form-label">장소</label>
+      <input class="si" id="sched-place" type="text" placeholder="장소 입력">
+    </div>
+    <div class="form-group">
+      <label class="form-label">메모</label>
+      <textarea class="si" id="sched-memo" placeholder="메모를 입력하세요" style="padding-top:11px;resize:none"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">반복</label>
+      <select class="si" id="sched-repeat" style="appearance:none;-webkit-appearance:none;cursor:pointer">
+        <option value="none">반복 없음</option>
+        <option value="daily">매일</option>
+        <option value="weekly">매주</option>
+        <option value="monthly">매월</option>
+        <option value="yearly">매년</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <div class="toggle-row">
+        <span class="toggle-label">파트너와 공유</span>
+        <div class="toggle" id="share-toggle" onclick="this.classList.toggle('on')"></div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="saveSchedule()">일정 저장</button>
+    <button class="btn-secondary" onclick="closeModal('modal-schedule')">취소</button>
+  </div>
+</div>
+
+<!-- MODAL: Add D-Day -->
+<div class="modal-overlay" id="modal-dday">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">기념일 등록</div>
+
+    <div class="form-group">
+      <label class="form-label">이름 *</label>
+      <input class="input-field" id="dday-name-input" type="text" placeholder="예: 처음 만난 날">
+    </div>
+    <div class="form-group">
+      <label class="form-label">날짜 *</label>
+      <input class="input-field" id="dday-date-input" type="date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">이모지</label>
+      <input class="input-field" id="dday-emoji-input" type="text" placeholder="🤎" maxlength="2">
+    </div>
+    <div class="form-group">
+      <label class="form-label">사진 첨부</label>
+      <label class="photo-upload" id="dday-photo-label">
+        <span style="font-size:24px">📷</span>
+        <span>사진 추가</span>
+        <input type="file" id="dday-photo-input" accept="image/*" onchange="previewPhoto(this)">
+        <img id="dday-photo-preview" style="display:none">
+      </label>
+    </div>
+    <div class="form-group">
+      <div class="toggle-row">
+        <span class="toggle-label">대표 기념일로 설정</span>
+        <div class="toggle on" id="featured-toggle" onclick="this.classList.toggle('on')"></div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="saveDday()">기념일 저장</button>
+    <button class="btn-secondary" onclick="closeModal('modal-dday')">취소</button>
+  </div>
+</div>
+
+<!-- MODAL: Connect Partner -->
+<div class="modal-overlay" id="modal-connect">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">파트너 연결</div>
+    <div class="form-group">
+      <label class="form-label">파트너 코드</label>
+      <input class="input-field" id="connect-code" type="text" placeholder="6자리 코드 입력" maxlength="6" style="letter-spacing: 4px; text-transform: uppercase">
+    </div>
+    <div class="form-group">
+      <label class="form-label">파트너 이름</label>
+      <input class="input-field" id="connect-name" type="text" placeholder="파트너 이름">
+    </div>
+    <button class="btn-primary" onclick="connectFromSettings()">연결하기</button>
+    <button class="btn-secondary" onclick="closeModal('modal-connect')">취소</button>
+  </div>
+</div>
+
+<!-- MODAL: My Emoji -->
+<div class="modal-overlay" id="modal-emoji">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">내 프로필 이모티콘</div>
+    <div class="form-group">
+      <label class="form-label">이모티콘 입력</label>
+      <input class="input-field" id="my-emoji-input" type="text" placeholder="🙂" maxlength="2" style="font-size:32px;text-align:center;letter-spacing:0">
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+      <button class="emoji-pick" onclick="pickEmoji('my','🙂')">🙂</button>
+      <button class="emoji-pick" onclick="pickEmoji('my','😊')">😊</button>
+      <button class="emoji-pick" onclick="pickEmoji('my','🥰')">🥰</button>
+      <button class="emoji-pick" onclick="pickEmoji('my','😎')">😎</button>
+      <button class="emoji-pick" onclick="pickEmoji('my','🐻')">🐻</button>
+      <button class="emoji-pick" onclick="pickEmoji('my','🐱')">🐱</button>
+      <button class="emoji-pick" onclick="pickEmoji('my','🐶')">🐶</button>
+      <button class="emoji-pick" onclick="pickEmoji('my','🌸')">🌸</button>
+      <button class="emoji-pick" onclick="pickEmoji('my','⭐')">⭐</button>
+      <button class="emoji-pick" onclick="pickEmoji('my','🤎')">🤎</button>
+    </div>
+    <button class="btn-primary" onclick="saveMyEmoji()">저장</button>
+    <button class="btn-secondary" onclick="closeModal('modal-emoji')">취소</button>
+  </div>
+</div>
+
+<!-- MODAL: Partner Emoji -->
+<div class="modal-overlay" id="modal-partner-emoji">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">파트너 프로필 이모티콘</div>
+    <div class="form-group">
+      <label class="form-label">이모티콘 입력</label>
+      <input class="input-field" id="partner-emoji-input" type="text" placeholder="🤎" maxlength="2" style="font-size:32px;text-align:center;letter-spacing:0">
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+      <button class="emoji-pick" onclick="pickEmoji('partner','🥰')">🥰</button>
+      <button class="emoji-pick" onclick="pickEmoji('partner','😍')">😍</button>
+      <button class="emoji-pick" onclick="pickEmoji('partner','🤎')">🤎</button>
+      <button class="emoji-pick" onclick="pickEmoji('partner','🐰')">🐰</button>
+      <button class="emoji-pick" onclick="pickEmoji('partner','🐱')">🐱</button>
+      <button class="emoji-pick" onclick="pickEmoji('partner','🐻')">🐻</button>
+      <button class="emoji-pick" onclick="pickEmoji('partner','🌙')">🌙</button>
+      <button class="emoji-pick" onclick="pickEmoji('partner','🌹')">🌹</button>
+      <button class="emoji-pick" onclick="pickEmoji('partner','✨')">✨</button>
+      <button class="emoji-pick" onclick="pickEmoji('partner','🍂')">🍂</button>
+    </div>
+    <button class="btn-primary" onclick="savePartnerEmoji()">저장</button>
+    <button class="btn-secondary" onclick="closeModal('modal-partner-emoji')">취소</button>
+  </div>
+</div>
+
+<!-- MODAL: Write Letter -->
+<div class="modal-overlay" id="modal-letter">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">💌 비밀편지</div>
+    <div class="form-group">
+      <label class="form-label">받는 사람</label>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;color:var(--accent2);font-size:15px" id="letter-to-display">파트너에게</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">내용 *</label>
+      <textarea class="textarea-field" id="letter-content" placeholder="마음속 이야기를 써보세요 🤎" style="height:140px"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">배경색</label>
+      <div style="display:flex;gap:10px">
+        <button class="letter-color-btn active" onclick="selectLetterColor('#4a3526','#e8b898')" style="background:#4a3526;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent)"></button>
+        <button class="letter-color-btn" onclick="selectLetterColor('#1a2a1a','#8ecfb8')" style="background:#1a2a1a;width:36px;height:36px;border-radius:50%;border:2px solid transparent"></button>
+        <button class="letter-color-btn" onclick="selectLetterColor('#1a1a2e','#a0a8e8')" style="background:#1a1a2e;width:36px;height:36px;border-radius:50%;border:2px solid transparent"></button>
+        <button class="letter-color-btn" onclick="selectLetterColor('#2e1a1a','#e8a0a0')" style="background:#2e1a1a;width:36px;height:36px;border-radius:50%;border:2px solid transparent"></button>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="saveLetter()">편지 보내기 💌</button>
+    <button class="btn-secondary" onclick="closeModal('modal-letter')">취소</button>
+  </div>
+</div>
+
+<!-- MODAL: Notifications -->
+<div class="modal-overlay" id="modal-notifications">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🔔 알림</div>
+    <div id="notifications-list" style="max-height:400px;overflow-y:auto"></div>
+    <button class="btn-secondary" onclick="closeModal('modal-notifications');clearNotifications()">모두 읽음</button>
+  </div>
+</div>
+
+<!-- MODAL: Read Letter -->
+<div class="modal-overlay" id="modal-read-letter">
+  <div class="modal" id="modal-read-letter-inner">
+    <div class="modal-handle"></div>
+    <div style="text-align:center;margin-bottom:20px;font-size:32px">💌</div>
+    <div id="read-letter-from" style="font-size:12px;color:var(--text3);letter-spacing:1px;text-align:center;margin-bottom:6px"></div>
+    <div id="read-letter-content" style="font-size:16px;color:var(--text);line-height:1.8;text-align:center;padding:0 8px;min-height:80px"></div>
+    <div id="read-letter-time" style="font-size:11px;color:var(--text3);text-align:center;margin-top:16px"></div>
+    <button class="btn-secondary" onclick="closeModal('modal-read-letter')" style="margin-top:20px">닫기</button>
+  </div>
+</div>
+
+<!-- MODAL: Add Post -->
+<div class="modal-overlay" id="modal-board">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">새 게시글</div>
+    <div class="form-group">
+      <label class="form-label">내용</label>
+      <textarea class="textarea-field" id="board-content" placeholder="오늘 어떤 하루였어? 🤎" style="height:100px"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">사진 첨부</label>
+      <label class="photo-upload" id="board-photo-label" style="aspect-ratio:unset;min-height:100px">
+        <span style="font-size:24px">📷</span>
+        <span>사진 추가 (선택)</span>
+        <input type="file" id="board-photo-input" accept="image/*" multiple onchange="previewBoardPhotos(this)">
+      </label>
+      <div id="board-photo-previews" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+    </div>
+    <button class="btn-primary" onclick="savePost()">올리기</button>
+    <button class="btn-secondary" onclick="closeModal('modal-board')">취소</button>
+  </div>
+</div>
+
+<!-- MODAL: Comment -->
+<div class="modal-overlay" id="modal-comment">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="comment-modal-title">댓글</div>
+    <div id="comment-list" style="max-height:300px;overflow-y:auto;margin-bottom:16px"></div>
+    <div style="display:flex;gap:8px">
+      <input class="input-field" id="comment-input" type="text" placeholder="댓글 입력..." style="margin-bottom:0;flex:1">
+      <button onclick="saveComment()" style="background:var(--accent);border:none;border-radius:10px;padding:0 18px;color:white;font-size:18px;cursor:pointer;flex-shrink:0">↑</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE VIEWER -->
+<div class="img-viewer" id="img-viewer" onclick="closeImgViewer()">
+  <button class="img-viewer-close" onclick="closeImgViewer()">✕</button>
+  <img id="img-viewer-img" src="">
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+
+function updateHeaderDate() {
+  const el = document.getElementById('header-date');
+  if (!el) return;
+  const now = new Date();
+  const days = ['일','월','화','수','목','금','토'];
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+  const dow = days[now.getDay()];
+  el.textContent = `${month}월 ${day}일 ${dow}요일`;
+}
+
+// ===== STATE =====
+let state = {
+  myName: '',
+  myCode: '',
+  partnerName: '',
+  partnerCode: '',
+  connected: false,
+  schedules: [],
+  ddays: [],
+  received: [],
+  posts: [],
+  letters: [],
+  moods: [],
+  notifications: [],
+  currentScreen: 'onboarding'
+};
+
+// ===== INIT =====
+function init() {
+  const saved = localStorage.getItem('couple-app-state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+    } catch(e) {}
+  }
+  if (!state.myCode) state.myCode = generateCode();
+  if (!state.letters) state.letters = [];
+  if (!state.moods) state.moods = [];
+  if (!state.notifications) state.notifications = [];
+  document.getElementById('my-code').textContent = state.myCode;
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('sched-date').value = today;
+  document.getElementById('dday-date-input').value = today;
+  if (state.myName) {
+    showScreen('home');
+  } else {
+    showScreen('onboarding');
+  }
+}
+
+function generateCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+
+function saveState() {
+  localStorage.setItem('couple-app-state', JSON.stringify(state));
+}
+
+// ===== NAVIGATION =====
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const screenId = name === 'onboarding' ? 'screen-onboarding' : `screen-${name}`;
+  document.getElementById(screenId).classList.add('active');
+
+  if (name !== 'onboarding') {
+    const navEl = document.getElementById(`nav-${name}`);
+    if (navEl) navEl.classList.add('active');
+  }
+
+  // FAB visibility
+  const fab = document.getElementById('fab-btn');
+  if (name === 'home' || name === 'schedule') {
+    fab.style.display = 'flex';
+    fab.onclick = openAddModal;
+  } else if (name === 'dday') {
+    fab.style.display = 'flex';
+    fab.onclick = openDdayModal;
+  } else if (name === 'board') {
+    fab.style.display = 'flex';
+    fab.onclick = openBoardModal;
+  } else {
+    fab.style.display = 'none';
+  }
+
+  state.currentScreen = name;
+  if (name === 'home') renderHome();
+  if (name === 'schedule') renderScheduleScreen();
+  if (name === 'share') renderShareScreen();
+  if (name === 'dday') renderDdayScreen();
+  if (name === 'settings') renderSettings();
+  if (name === 'board') { renderBoardScreen(); renderLetters(); renderWallet(); const issuerEl = document.getElementById('coupon-issuer'); if(issuerEl && !issuerEl.value) issuerEl.value = state.myName || ''; }
+}
+
+// ===== ONBOARDING =====
+function startAlone() {
+  const name = document.getElementById('my-name').value.trim();
+  if (!name) { showToast('이름을 입력해 주세요'); return; }
+  state.myName = name;
+  saveState();
+  showScreen('home');
+}
+
+function connectPartner() {
+  const name = document.getElementById('my-name').value.trim();
+  const pCode = document.getElementById('partner-code-input').value.trim();
+  const pName = document.getElementById('partner-name').value.trim();
+
+  if (!name) { showToast('이름을 입력해 주세요'); return; }
+
+  state.myName = name;
+
+  if (pCode === '0225') {
+    // Admin code - auto connect as couple
+    state.partnerCode = '0225';
+    state.partnerName = pName || '🤎';
+    state.connected = true;
+    saveState();
+    showCoupleConnected(pName || '🤎');
+    return;
+  }
+
+  if (pCode && pCode.length !== 6) { showToast('코드는 6자리입니다'); return; }
+
+  if (pCode) {
+    state.partnerCode = pCode;
+    state.partnerName = pName || '파트너';
+    state.connected = true;
+    saveState();
+    showCoupleConnected(state.partnerName);
+  } else {
+    saveState();
+    showToast('시작합니다');
+    setTimeout(() => showScreen('home'), 800);
+  }
+}
+
+function showCoupleConnected(partnerName) {
+  const overlay = document.getElementById('connect-celebration');
+  document.getElementById('celebration-partner').textContent = partnerName;
+  overlay.style.display = 'flex';
+  // 하트 애니메이션
+  const hearts = overlay.querySelector('.celebration-hearts');
+  hearts.innerHTML = '';
+  ['🤎','🤎','🤎','🤎','🤎'].forEach((h, i) => {
+    const span = document.createElement('span');
+    span.textContent = h;
+    span.style.cssText = 'font-size:32px;animation:floatUp 1.5s ease forwards;animation-delay:' + (i*0.2) + 's;opacity:0;display:inline-block;margin:0 6px';
+    hearts.appendChild(span);
+  });
+  setTimeout(() => {
+    overlay.style.display = 'none';
+    showScreen('home');
+  }, 3000);
+}
+
+// ===== HOME =====
+function renderHome() {
+  updateHeaderDate();
+  renderHomeSchedules();
+  renderHomeDdays();
+  renderHero();
+  updateCoupleIndicator();
+  renderTodayMood();
+  updateNotifBadge();
+}
+
+function updateCoupleIndicator() {
+  const el = document.getElementById('couple-indicator');
+  if (state.connected) {
+    el.style.display = 'flex';
+    document.getElementById('couple-label').textContent = state.partnerName || '파트너';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function renderHero() {
+  const featured = state.ddays.find(d => d.featured) || state.ddays[0];
+  if (!featured) return;
+
+  const date = new Date(featured.date + 'T00:00:00');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const diff = Math.round((today - date) / 86400000);
+
+  document.getElementById('hero-name').textContent = featured.name;
+  document.getElementById('hero-count').textContent = diff > 0 ? `+${diff}` : diff === 0 ? 'D-DAY' : `D${diff}`;
+  document.getElementById('hero-sub').textContent = `${featured.date} · ${Math.abs(diff)}일`;
+  document.getElementById('hero-photo').textContent = featured.emoji || '🤎';
+  if (featured.photoUrl) {
+    const img = document.createElement('img');
+    img.src = featured.photoUrl;
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%;';
+    const photo = document.getElementById('hero-photo');
+    photo.innerHTML = '';
+    photo.appendChild(img);
+  }
+}
+
+function renderHomeSchedules() {
+  const list = document.getElementById('home-schedule-list');
+  const today = new Date().toISOString().split('T')[0];
+  const upcoming = state.schedules
+    .filter(s => s.date >= today && !s.multiDayChild)
+    .sort((a,b) => a.date.localeCompare(b.date))
+    .slice(0, 3);
+
+  if (!upcoming.length) {
+    list.innerHTML = `<div class="empty-state"><div class="emoji">📅</div><p>다가오는 일정이 없어요<br>+ 버튼으로 추가해 보세요</p></div>`;
+    return;
+  }
+
+  list.innerHTML = upcoming.map(s => scheduleCardHTML(s)).join('');
+}
+
+function renderHomeDdays() {
+  const list = document.getElementById('home-dday-list');
+  const cards = state.ddays.map(d => {
+    const date = new Date(d.date + 'T00:00:00');
+    const today = new Date(); today.setHours(0,0,0,0);
+    const diff = Math.round((today - date) / 86400000);
+    const num = diff > 0 ? `+${diff}` : diff === 0 ? 'D-DAY' : `D${diff}`;
+    return `<div class="dday-card ${d.featured ? 'featured' : ''}" onclick="showScreen('dday')">
+      <div class="dday-emoji">${d.emoji || '🤎'}</div>
+      <div class="dday-name">${d.name}</div>
+      <div class="dday-num">${num}</div>
+      <div class="dday-type">${diff >= 0 ? '경과' : '남음'}</div>
+    </div>`;
+  }).join('');
+
+  list.innerHTML = cards + `<button class="dday-add-btn" onclick="openDdayModal()"><span style="font-size:20px">+</span><span>추가</span></button>`;
+}
+
+
+
+// ===== 한국 공휴일 =====
+function getHolidays(year) {
+  const fixed = {
+    '01-01': '신정',
+    '03-01': '삼일절',
+    '05-05': '어린이날',
+    '06-06': '현충일',
+    '08-15': '광복절',
+    '10-03': '개천절',
+    '10-09': '한글날',
+    '12-25': '크리스마스',
+  };
+
+  // Lunar holidays (approximate solar dates per year)
+  const lunar = {
+    2024: {
+      '02-09': '설날 연휴', '02-10': '설날', '02-11': '설날 연휴',
+      '04-10': '국회의원선거',
+      '09-16': '추석 연휴', '09-17': '추석', '09-18': '추석 연휴',
+      '05-15': '부처님오신날',
+    },
+    2025: {
+      '01-28': '설날 연휴', '01-29': '설날', '01-30': '설날 연휴',
+      '05-05': '어린이날/부처님오신날',
+      '10-05': '추석 연휴', '10-06': '추석', '10-07': '추석 연휴',
+    },
+    2026: {
+      '02-16': '설날 연휴', '02-17': '설날', '02-18': '설날 연휴',
+      '05-24': '부처님오신날',
+      '09-24': '추석 연휴', '09-25': '추석', '09-26': '추석 연휴',
+    },
+    2027: {
+      '02-05': '설날 연휴', '02-06': '설날', '02-07': '설날 연휴',
+      '05-13': '부처님오신날',
+      '09-14': '추석 연휴', '09-15': '추석', '09-16': '추석 연휴',
+    },
+  };
+
+  const result = {};
+  Object.entries(fixed).forEach(([mmdd, name]) => {
+    result[`${year}-${mmdd}`] = name;
+  });
+  if (lunar[year]) {
+    Object.entries(lunar[year]).forEach(([mmdd, name]) => {
+      result[`${year}-${mmdd}`] = name;
+    });
+  }
+  return result;
+}
+
+// ===== CALENDAR =====
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let calSelectedDate = new Date().toISOString().split('T')[0];
+
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0)  { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const label = document.getElementById('cal-month-label');
+  if (label) label.textContent = `${calYear}년 ${calMonth + 1}월`;
+
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+
+  const today = new Date().toISOString().split('T')[0];
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const daysInPrev = new Date(calYear, calMonth, 0).getDate();
+
+  // Build date->schedules map
+  const schedMap = {};
+  state.schedules.forEach(s => {
+    if (!schedMap[s.date]) schedMap[s.date] = [];
+    schedMap[s.date].push(s);
+  });
+
+  // Build multi-day range set: { dateStr: 'start'|'middle'|'end' }
+  const rangeMap = {};
+  state.schedules.filter(s => s.endDate && s.endDate > s.date && !s.multiDayChild).forEach(s => {
+    let cur = new Date(s.date + 'T12:00:00');
+    const endD = new Date(s.endDate + 'T12:00:00');
+    while (cur <= endD) {
+      const y = cur.getFullYear();
+      const mo = String(cur.getMonth()+1).padStart(2,'0');
+      const dd = String(cur.getDate()).padStart(2,'0');
+      const dStr = y + '-' + mo + '-' + dd;
+      if (dStr === s.date) rangeMap[dStr] = 'start';
+      else if (dStr === s.endDate) rangeMap[dStr] = 'end';
+      else rangeMap[dStr] = rangeMap[dStr] || 'middle';
+      cur.setDate(cur.getDate() + 1);
+    }
+  });
+
+  let cells = '';
+  let totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+
+  for (let i = 0; i < totalCells; i++) {
+    let day, month, year, otherMonth = false;
+    if (i < firstDay) {
+      day = daysInPrev - firstDay + i + 1;
+      month = calMonth - 1 < 0 ? 11 : calMonth - 1;
+      year = calMonth - 1 < 0 ? calYear - 1 : calYear;
+      otherMonth = true;
+    } else if (i >= firstDay + daysInMonth) {
+      day = i - firstDay - daysInMonth + 1;
+      month = calMonth + 1 > 11 ? 0 : calMonth + 1;
+      year = calMonth + 1 > 11 ? calYear + 1 : calYear;
+      otherMonth = true;
+    } else {
+      day = i - firstDay + 1;
+      month = calMonth;
+      year = calYear;
+    }
+
+    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const isToday = dateStr === today;
+    const isSelected = dateStr === calSelectedDate;
+    const dow = i % 7;
+    const scheds = schedMap[dateStr] || [];
+
+    let dotHtml = '';
+    if (scheds.length > 0) {
+      dotHtml = '<div class="cal-dot-row">';
+      scheds.slice(0,3).forEach(s => {
+        dotHtml += `<div class="cal-dot ${s.shared ? 'shared' : ''}"></div>`;
+      });
+      dotHtml += '</div>';
+    }
+
+    const holidays = getHolidays(year);
+    const isHoliday = !otherMonth && holidays[dateStr];
+    const isRed = dow === 0 || isHoliday;
+    const isBlue = dow === 6;
+
+    const rangeType = rangeMap[dateStr];
+    const isRangeStart = rangeType === 'start';
+    const isRangeEnd = rangeType === 'end';
+    const isInRange = rangeType === 'middle';
+
+    const classes = [
+      'cal-cell',
+      isToday && !isSelected && !isRangeStart && !isRangeEnd ? 'today' : '',
+      isSelected ? 'selected' : '',
+      otherMonth ? 'other-month' : '',
+      isRed && !isSelected && !isRangeStart && !isRangeEnd ? 'sunday' : '',
+      isBlue && !isSelected && !isRangeStart && !isRangeEnd ? 'saturday' : '',
+      isRangeStart && !isSelected ? 'range-start' : '',
+      isRangeEnd && !isSelected ? 'range-end' : '',
+      isInRange && !isSelected ? 'in-range' : ''
+    ].filter(Boolean).join(' ');
+
+    const holidayDot = isHoliday && !isSelected && !otherMonth
+      ? `<div style="width:4px;height:4px;border-radius:50%;background:#f08080;margin-top:1px"></div>`
+      : '';
+
+    cells += `<div class="${classes}" onclick="selectCalDate('${dateStr}')" title="${isHoliday || ''}">
+      <div class="cal-day">${day}</div>
+      ${holidayDot}
+      ${dotHtml}
+    </div>`;
+  }
+
+  grid.innerHTML = cells;
+  updateCalSelectedLabel();
+  renderScheduleForDate();
+}
+
+function selectCalDate(dateStr) {
+  calSelectedDate = dateStr;
+  renderCalendar();
+}
+
+function updateCalSelectedLabel() {
+  const el = document.getElementById('cal-selected-label');
+  if (!el) return;
+  const d = new Date(calSelectedDate + 'T00:00:00');
+  const days = ['일','월','화','수','목','금','토'];
+  const holidays = getHolidays(d.getFullYear());
+  const holiday = holidays[calSelectedDate];
+  el.innerHTML = `${d.getMonth()+1}월 ${d.getDate()}일 ${days[d.getDay()]}요일` +
+    (holiday ? ` <span style="color:#f08080;font-size:11px;margin-left:6px">${holiday}</span>` : '');
+}
+
+function renderScheduleForDate() {
+  const list = document.getElementById('schedule-list');
+  if (!list) return;
+  const filtered = state.schedules
+    .filter(s => s.date === calSelectedDate && !s.multiDayChild)
+    .sort((a,b) => (a.time||'').localeCompare(b.time||''));
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state" style="padding:20px"><div class="emoji" style="font-size:28px">📅</div><p style="font-size:13px">이 날은 일정이 없어요</p></div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(s => scheduleCardHTML(s)).join('');
+}
+
+// ===== SCHEDULE SCREEN =====
+function renderScheduleScreen() {
+  calYear = calYear || new Date().getFullYear();
+  calMonth = calMonth !== undefined ? calMonth : new Date().getMonth();
+  if (!calSelectedDate) calSelectedDate = new Date().toISOString().split('T')[0];
+  renderCalendar();
+}
+
+function scheduleCardHTML(s) {
+  const d = new Date(s.date + 'T00:00:00');
+  const month = d.toLocaleString('ko', { month: 'short' });
+  const day = d.getDate();
+  const isShared = s.shared;
+
+  return `<div class="schedule-card">
+    <div class="schedule-date-box">
+      <div class="month">${month}</div>
+      <div class="day">${day}</div>
+    </div>
+    <div class="schedule-info">
+      <div class="title">${s.title}</div>
+      ${s.endDate ? `<div style="font-size:11px;color:var(--accent2);margin-bottom:2px">${s.date.slice(5).replace('-','/')} ~ ${s.endDate.slice(5).replace('-','/')}</div>` : ''}
+      <div class="meta">${s.time ? s.time + ' · ' : ''}${s.place || '장소 미정'}</div>
+      <div class="schedule-tags">
+        ${isShared ? '<span class="tag tag-shared">공유됨</span>' : '<span class="tag tag-private">비공개</span>'}
+        ${s.repeat && s.repeat !== 'none' ? `<span class="tag" style="background:rgba(200,149,106,0.15);color:var(--accent2);border:1px solid rgba(200,149,106,0.3)">${{daily:'매일',weekly:'매주',monthly:'매월',yearly:'매년'}[s.repeat]}</span>` : ''}
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+        <button class="schedule-share-btn ${isShared ? 'shared' : ''}" 
+          onclick="event.stopPropagation(); toggleShare('${s.id}')">
+          ${isShared ? '✓ 공유됨' : '공유'}
+        </button>
+        <button onclick="event.stopPropagation(); openEditModal('${s.id}')"
+          style="background:none;border:1px solid var(--border);border-radius:8px;padding:5px 10px;color:var(--text2);font-size:11px;cursor:pointer;font-family:-apple-system,sans-serif">
+          수정
+        </button>
+        <button onclick="event.stopPropagation(); confirmDeleteSchedule('${s.id}')"
+          style="background:none;border:1px solid rgba(200,80,80,0.3);border-radius:8px;padding:5px 10px;color:#e08080;font-size:11px;cursor:pointer;font-family:-apple-system,sans-serif">
+          삭제
+        </button>
+        <button onclick="event.stopPropagation(); downloadICS('${s.id}')"
+          style="background:none;border:1px solid var(--border);border-radius:8px;padding:5px 10px;color:var(--text3);font-size:11px;cursor:pointer;font-family:-apple-system,sans-serif">
+          📅
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleShare(id) {
+  const s = state.schedules.find(s => s.id === id);
+  if (!s) return;
+  if (!state.connected) { showToast('파트너를 먼저 연결해 주세요'); return; }
+  s.shared = !s.shared;
+  if (s.shared) {
+    // Simulate sending to partner - add to received
+    const received = { ...s, receivedAt: new Date().toISOString(), accepted: false };
+    state.received.push(received);
+    updateShareBadge();
+    showToast(`💌 ${state.partnerName || '파트너'}에게 공유했어요`);
+    addNotification('schedule', `📅 ${s.title} 일정이 공유됐어요`);
+  } else {
+    showToast('공유를 취소했어요');
+  }
+  saveState();
+  renderScheduleScreen();
+  renderShareScreen();
+}
+
+function confirmDeleteSchedule(id) {
+  const s = state.schedules.find(s => s.id === id);
+  if (!s) return;
+  document.getElementById('delete-confirm-title').textContent = '"' + s.title + '"을(를) 삭제할까요?';
+  document.getElementById('delete-confirm-btn').onclick = () => {
+    deleteSchedule(id);
+    closeModal('modal-delete-confirm');
+  };
+  document.getElementById('modal-delete-confirm').classList.add('open');
+}
+
+function deleteSchedule(id) {
+  // 부모 + 멀티데이 자식 모두 삭제
+  state.schedules = state.schedules.filter(s => s.id !== id && s.multiDayChild !== id);
+  saveState();
+  renderScheduleScreen();
+  renderHome();
+  showToast('🗑️ 일정이 삭제됐어요');
+}
+
+function scheduleDetail(id) {
+  // Simple detail via alert for demo
+  const s = state.schedules.find(s => s.id === id);
+  if (!s) return;
+  showToast(`${s.title} · ${s.date}`);
+}
+
+// ===== ADD / EDIT SCHEDULE =====
+let editingScheduleId = null;
+
+function openAddModal() {
+  editingScheduleId = null;
+  document.getElementById('modal-schedule-title').textContent = '새 일정 추가';
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('sched-date').value = today;
+  document.getElementById('sched-end-date').value = '';
+  document.getElementById('sched-title').value = '';
+  document.getElementById('sched-time').value = '';
+  document.getElementById('sched-place').value = '';
+  document.getElementById('sched-memo').value = '';
+  document.getElementById('share-toggle').classList.remove('on');
+  document.getElementById('sched-repeat').value = 'none';
+  document.getElementById('modal-schedule').classList.add('open');
+}
+
+function openEditModal(id) {
+  const s = state.schedules.find(s => s.id === id);
+  if (!s) return;
+  editingScheduleId = id;
+  document.getElementById('modal-schedule-title').textContent = '일정 수정';
+  document.getElementById('sched-date').value = s.date;
+  document.getElementById('sched-end-date').value = s.endDate || '';
+  document.getElementById('sched-title').value = s.title;
+  document.getElementById('sched-time').value = s.time || '';
+  document.getElementById('sched-place').value = s.place || '';
+  document.getElementById('sched-memo').value = s.memo || '';
+  if (s.shared) document.getElementById('share-toggle').classList.add('on');
+  else document.getElementById('share-toggle').classList.remove('on');
+  document.getElementById('sched-repeat').value = s.repeat || 'none';
+  document.getElementById('modal-schedule').classList.add('open');
+}
+
+function saveSchedule() {
+  const title = document.getElementById('sched-title').value.trim();
+  const date = document.getElementById('sched-date').value;
+  if (!title || !date) { showToast('제목과 날짜는 필수입니다'); return; }
+
+  const shared = document.getElementById('share-toggle').classList.contains('on');
+  const repeat = document.getElementById('sched-repeat').value;
+
+  // EDIT MODE
+  if (editingScheduleId) {
+    const idx = state.schedules.findIndex(s => s.id === editingScheduleId);
+    if (idx !== -1) {
+      state.schedules[idx] = {
+        ...state.schedules[idx],
+        title,
+        date,
+        endDate: document.getElementById('sched-end-date').value || null,
+        time: document.getElementById('sched-time').value,
+        place: document.getElementById('sched-place').value.trim(),
+        memo: document.getElementById('sched-memo').value.trim(),
+        repeat,
+        shared
+      };
+    }
+    editingScheduleId = null;
+    saveState();
+    closeModal('modal-schedule');
+    showToast('일정이 수정됐어요 ✓');
+    renderHome();
+    renderScheduleScreen();
+    return;
+  }
+
+  const s = {
+    id: Date.now().toString(),
+    title,
+    date,
+    endDate: document.getElementById('sched-end-date').value || null,
+    time: document.getElementById('sched-time').value,
+    place: document.getElementById('sched-place').value.trim(),
+    memo: document.getElementById('sched-memo').value.trim(),
+    repeat: repeat,
+    shared: false,
+    createdAt: new Date().toISOString()
+  };
+
+  // Generate repeat instances (up to 1 year ahead)
+  if (repeat !== 'none') {
+    const instances = [];
+    const baseDate = new Date(date + 'T00:00:00');
+    const endDate = new Date(baseDate);
+    endDate.setFullYear(endDate.getFullYear() + 1);
+    let cur = new Date(baseDate);
+    let count = 0;
+    while (cur <= endDate && count < 365) {
+      if (cur.toISOString().split('T')[0] !== date) {
+        instances.push({
+          ...s,
+          id: Date.now().toString() + '_' + count,
+          date: cur.toISOString().split('T')[0],
+          repeatParent: s.id
+        });
+      }
+      if (repeat === 'daily') cur.setDate(cur.getDate() + 1);
+      else if (repeat === 'weekly') cur.setDate(cur.getDate() + 7);
+      else if (repeat === 'monthly') cur.setMonth(cur.getMonth() + 1);
+      else if (repeat === 'yearly') cur.setFullYear(cur.getFullYear() + 1);
+      count++;
+    }
+    state.schedules.push(...instances);
+  }
+
+  state.schedules.push(s);
+
+  // 종료일 있으면 시작~종료 사이 날짜 모두 개별 일정 생성 (캘린더에 표시)
+  if (s.endDate && s.endDate > s.date) {
+    let cur = new Date(s.date + 'T12:00:00');
+    cur.setDate(cur.getDate() + 1);
+    const endD = new Date(s.endDate + 'T12:00:00');
+    let cnt = 0;
+    while (cur <= endD && cnt < 60) {
+      const y = cur.getFullYear();
+      const mo = String(cur.getMonth()+1).padStart(2,'0');
+      const dd = String(cur.getDate()).padStart(2,'0');
+      const dStr = y + '-' + mo + '-' + dd;
+      state.schedules.push({
+        ...s,
+        id: s.id + '_d' + cnt,
+        date: dStr,
+        endDate: null,
+        multiDayChild: s.id
+      });
+      cur.setDate(cur.getDate() + 1);
+      cnt++;
+    }
+  }
+
+  if (shared && state.connected) {
+    s.shared = true;
+    const received = { ...s, receivedAt: new Date().toISOString(), accepted: false };
+    state.received.push(received);
+    updateShareBadge();
+  }
+
+  saveState();
+  closeModal('modal-schedule');
+  showToast('일정이 추가되었어요 ✓');
+  addNotification('schedule', `📅 ${state.myName || '나'} 새 일정 추가: ${title}`);
+  renderHome();
+  if (state.currentScreen === 'schedule') renderCalendar();
+  renderScheduleScreen();
+}
+
+// ===== ICS IMPORT =====
+let importedEvents = [];
+
+function openImportModal() {
+  importedEvents = [];
+  document.getElementById('import-preview').style.display = 'none';
+  document.getElementById('import-confirm-btn').style.display = 'none';
+  const inp = document.getElementById('ics-file-input');
+  if (inp) inp.value = '';
+  document.getElementById('modal-import').classList.add('open');
+}
+
+function handleICSImport(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const text = e.target.result;
+    importedEvents = parseICS(text);
+    showImportPreview();
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+function parseICS(text) {
+  const events = [];
+  const blocks = text.split('BEGIN:VEVENT');
+  blocks.shift(); // remove header
+  blocks.forEach(block => {
+    const get = (key) => {
+      const re = new RegExp(key + '[^:]*:([^\r\n]+)', 'i');
+      const m = block.match(re);
+      return m ? m[1].trim().replace(/\\n/g, ' ').replace(/\\,/g, ',') : '';
+    };
+    const rawStart = get('DTSTART');
+    if (!rawStart) return;
+    // parse date
+    let date = '';
+    if (rawStart.length >= 8) {
+      const y = rawStart.slice(0,4);
+      const mo = rawStart.slice(4,6);
+      const d = rawStart.slice(6,8);
+      date = y + '-' + mo + '-' + d;
+    }
+    let time = '';
+    if (rawStart.length > 8 && rawStart[8] === 'T') {
+      const h = rawStart.slice(9,11);
+      const mi = rawStart.slice(11,13);
+      time = h + ':' + mi;
+    }
+    const title = get('SUMMARY') || '(제목 없음)';
+    const place = get('LOCATION') || '';
+    const memo = get('DESCRIPTION') || '';
+    if (date) events.push({ title, date, time, place, memo });
+  });
+  // sort by date
+  events.sort((a,b) => a.date.localeCompare(b.date));
+  return events;
+}
+
+function showImportPreview() {
+  const preview = document.getElementById('import-preview');
+  const list = document.getElementById('import-preview-list');
+  const label = document.getElementById('import-preview-label');
+  if (!importedEvents.length) {
+    showToast('일정을 찾을 수 없어요. ICS 파일을 확인해 주세요');
+    return;
+  }
+  label.textContent = '불러온 일정 ' + importedEvents.length + '개';
+  list.innerHTML = importedEvents.slice(0, 50).map(ev =>
+    '<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);align-items:center">'
+    + '<div style="background:var(--surface2);border-radius:8px;padding:4px 8px;min-width:52px;text-align:center;font-size:11px;color:var(--accent2)">' + ev.date.slice(5).replace('-','/') + '</div>'
+    + '<div style="flex:1;min-width:0">'
+    + '<div style="font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + ev.title + '</div>'
+    + (ev.time ? '<div style="font-size:11px;color:var(--text3)">' + ev.time + (ev.place ? ' · ' + ev.place : '') + '</div>' : '')
+    + '</div></div>'
+  ).join('');
+  preview.style.display = 'block';
+  document.getElementById('import-confirm-btn').style.display = 'block';
+}
+
+function confirmImport() {
+  if (!importedEvents.length) return;
+  let added = 0;
+  importedEvents.forEach(ev => {
+    // 중복 체크 (같은 날짜+제목)
+    const dup = state.schedules.find(s => s.date === ev.date && s.title === ev.title);
+    if (!dup) {
+      state.schedules.push({
+        id: Date.now().toString() + '_' + Math.random().toString(36).slice(2,6),
+        title: ev.title,
+        date: ev.date,
+        time: ev.time,
+        place: ev.place,
+        memo: ev.memo,
+        repeat: 'none',
+        shared: false,
+        createdAt: new Date().toISOString(),
+        imported: true
+      });
+      added++;
+    }
+  });
+  saveState();
+  closeModal('modal-import');
+  renderScheduleScreen();
+  renderHome();
+  showToast('📅 ' + added + '개 일정을 가져왔어요!');
+  importedEvents = [];
+}
+
+// ===== ICS DOWNLOAD =====
+function downloadICS(id) {
+  const s = state.schedules.find(s => s.id === id);
+  if (!s) return;
+
+  const dt = s.date.replace(/-/g, '');
+  const uid = `${s.id}@couple-app`;
+
+  // Build time fields
+  let dtstart, dtend;
+  if (s.time) {
+    const [h, m] = s.time.split(':');
+    const startDt = s.date.replace(/-/g, '') + 'T' + h.padStart(2,'0') + m.padStart(2,'0') + '00';
+    // end = start + 1hr
+    const endH = String(parseInt(h) + 1).padStart(2,'0');
+    const endDt = s.date.replace(/-/g, '') + 'T' + endH + m.padStart(2,'0') + '00';
+    dtstart = 'DTSTART:' + startDt;
+    dtend   = 'DTEND:'   + endDt;
+  } else {
+    dtstart = 'DTSTART;VALUE=DATE:' + dt;
+    dtend   = 'DTEND;VALUE=DATE:'   + dt;
+  }
+
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'CALSCALE:GREGORIAN',
+    'PRODID:-//couple-app//KR',
+    'BEGIN:VEVENT',
+    `UID:${uid}`,
+    dtstart,
+    dtend,
+    `SUMMARY:[${state.myName || '나'}]${s.title}`,
+    s.place ? `LOCATION:${s.place}` : '',
+    s.memo ? `DESCRIPTION:${s.memo}` : '',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].filter(Boolean).join('\r\n');
+
+  // 모든 환경: blob 다운로드 → Safari에서 열면 캘린더 앱으로 바로 연결
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = s.title.replace(/[^\w가-힣]/g, '_') + '.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('📅 다운로드된 파일을 열면 캘린더에 추가돼요');
+}
+
+// ===== SHARE SCREEN =====
+function renderShareScreen() {
+  const received = document.getElementById('received-list');
+  const sent = document.getElementById('sent-list');
+
+  const pending = state.received.filter(r => !r.accepted);
+  const accepted = state.received.filter(r => r.accepted);
+
+  if (!pending.length && !accepted.length) {
+    received.innerHTML = `<div class="empty-state"><div class="emoji">📨</div><p>파트너로부터 받은 일정이 없어요</p></div>`;
+  } else {
+    received.innerHTML = [...pending, ...accepted].map(r => `
+      <div class="shared-card">
+        <div class="shared-avatar">🗓️</div>
+        <div class="shared-info">
+          <div class="name">${r.title}</div>
+          <div class="time">${r.date}${r.time ? ' · ' + r.time : ''}</div>
+        </div>
+        <div class="shared-actions">
+          ${!r.accepted ? `
+            <button class="btn-accept" onclick="acceptSchedule('${r.id}')">수락</button>
+            <button class="btn-decline" onclick="declineSchedule('${r.id}')">거절</button>
+          ` : `<span style="font-size:12px;color:var(--mint)">수락됨</span>`}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  const sharedByMe = state.schedules.filter(s => s.shared);
+  if (!sharedByMe.length) {
+    sent.innerHTML = `<div class="empty-state"><div class="emoji">📤</div><p>공유한 일정이 없어요</p></div>`;
+  } else {
+    sent.innerHTML = sharedByMe.map(s => `
+      <div class="shared-card">
+        <div class="shared-avatar">📤</div>
+        <div class="shared-info">
+          <div class="name">${s.title}</div>
+          <div class="time">${s.date}${s.time ? ' · ' + s.time : ''}</div>
+        </div>
+        <span class="tag tag-shared" style="flex-shrink:0">공유됨</span>
+      </div>
+    `).join('');
+  }
+}
+
+function acceptSchedule(id) {
+  const r = state.received.find(r => r.id === id);
+  if (!r) return;
+  r.accepted = true;
+  // Add to my schedules
+  if (!state.schedules.find(s => s.id === id)) {
+    state.schedules.push({ ...r, shared: false });
+  }
+  saveState();
+  updateShareBadge();
+  showToast('일정을 수락했어요 ✓');
+  renderShareScreen();
+}
+
+function declineSchedule(id) {
+  state.received = state.received.filter(r => r.id !== id);
+  saveState();
+  updateShareBadge();
+  renderShareScreen();
+}
+
+function updateShareBadge() {
+  const pending = state.received.filter(r => !r.accepted).length;
+  const badge = document.getElementById('share-badge');
+  if (pending > 0) {
+    badge.style.display = 'flex';
+    badge.textContent = pending;
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+// ===== D-DAY =====
+function openDdayModal() {
+  document.getElementById('dday-name-input').value = '';
+  document.getElementById('dday-date-input').value = new Date().toISOString().split('T')[0];
+  document.getElementById('dday-emoji-input').value = '🤎';
+  document.getElementById('featured-toggle').classList.add('on');
+  document.getElementById('dday-photo-preview').style.display = 'none';
+  document.getElementById('modal-dday').classList.add('open');
+}
+
+function previewPhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('dday-photo-preview');
+    img.src = e.target.result;
+    img.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveDday() {
+  const name = document.getElementById('dday-name-input').value.trim();
+  const date = document.getElementById('dday-date-input').value;
+  if (!name || !date) { showToast('이름과 날짜는 필수입니다'); return; }
+
+  const featured = document.getElementById('featured-toggle').classList.contains('on');
+  if (featured) state.ddays.forEach(d => d.featured = false);
+
+  const photoEl = document.getElementById('dday-photo-preview');
+  const d = {
+    id: Date.now().toString(),
+    name,
+    date,
+    emoji: document.getElementById('dday-emoji-input').value || '🤎',
+    featured,
+    photoUrl: photoEl.style.display !== 'none' ? photoEl.src : null
+  };
+
+  state.ddays.push(d);
+  saveState();
+  closeModal('modal-dday');
+  showToast('기념일이 등록되었어요 🤎');
+  renderHome();
+  renderDdayScreen();
+}
+
+function renderDdayScreen() {
+  const list = document.getElementById('dday-full-list');
+  if (!state.ddays.length) {
+    list.innerHTML = `<div class="empty-state"><div class="emoji">🎉</div><p>소중한 날을 등록해 보세요</p></div>`;
+    return;
+  }
+
+  list.innerHTML = state.ddays.map(d => {
+    const date = new Date(d.date + 'T00:00:00');
+    const today = new Date(); today.setHours(0,0,0,0);
+    const diff = Math.round((today - date) / 86400000);
+    const num = diff > 0 ? `+${diff}일` : diff === 0 ? 'D-DAY' : `D${diff}`;
+    return `<div style="margin-bottom:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;gap:16px;align-items:center;${d.featured ? 'border-color:rgba(232,96,74,0.4)' : ''}">
+      <div style="font-size:32px">${d.emoji || '🤎'}</div>
+      <div style="flex:1">
+        <div style="font-size:16px;color:var(--text);margin-bottom:4px;font-weight:500">${d.name}</div>
+        <div style="font-size:12px;color:var(--text3)">${d.date}</div>
+        ${d.featured ? '<span class="tag tag-shared" style="margin-top:6px;display:inline-block">대표 기념일</span>' : ''}
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:28px;font-weight:700;color:var(--accent2)">${num}</div>
+        <div style="font-size:11px;color:var(--text3)">${diff >= 0 ? '경과' : '남음'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+
+// ===== EMOJI SETTINGS =====
+function showEmojiModal() {
+  document.getElementById('my-emoji-input').value = state.myEmoji || '🙂';
+  document.getElementById('modal-emoji').classList.add('open');
+}
+
+function showPartnerEmojiModal() {
+  document.getElementById('partner-emoji-input').value = state.partnerEmoji || '🤎';
+  document.getElementById('modal-partner-emoji').classList.add('open');
+}
+
+function pickEmoji(who, emoji) {
+  if (who === 'my') document.getElementById('my-emoji-input').value = emoji;
+  else document.getElementById('partner-emoji-input').value = emoji;
+}
+
+function saveMyEmoji() {
+  const emoji = document.getElementById('my-emoji-input').value.trim() || '🙂';
+  state.myEmoji = emoji;
+  saveState();
+  closeModal('modal-emoji');
+  showToast('프로필 이모티콘이 변경됐어요');
+  renderSettings();
+}
+
+function savePartnerEmoji() {
+  const emoji = document.getElementById('partner-emoji-input').value.trim() || '🤎';
+  state.partnerEmoji = emoji;
+  saveState();
+  closeModal('modal-partner-emoji');
+  showToast('파트너 이모티콘이 변경됐어요');
+  renderSettings();
+}
+
+// ===== SETTINGS =====
+function renderSettings() {
+  document.getElementById('my-code-settings').textContent = state.myCode;
+  const myEmoji = state.myEmoji || '🙂';
+  const partnerEmoji = state.partnerEmoji || '🤎';
+  document.getElementById('my-emoji-display').textContent = myEmoji;
+  document.getElementById('partner-emoji-display').textContent = partnerEmoji;
+  document.getElementById('my-avatar-settings').textContent = myEmoji;
+  document.getElementById('partner-avatar-settings').textContent = partnerEmoji;
+  if (state.connected) {
+    document.getElementById('couple-names-settings').textContent = `${state.myName} & ${state.partnerName}`;
+    document.getElementById('couple-since-settings').textContent = '커플 연결됨 🤎';
+  } else {
+    document.getElementById('couple-names-settings').textContent = state.myName || '이름 미설정';
+    document.getElementById('couple-since-settings').textContent = '파트너를 연결해 보세요';
+  }
+}
+
+function showConnectModal() {
+  document.getElementById('connect-code').value = '';
+  document.getElementById('connect-name').value = '';
+  document.getElementById('modal-connect').classList.add('open');
+}
+
+function connectFromSettings() {
+  const code = document.getElementById('connect-code').value.trim();
+  const name = document.getElementById('connect-name').value.trim();
+
+  if (code === '0225') {
+    state.partnerCode = '0225';
+    state.partnerName = name || '🤎';
+    state.connected = true;
+    saveState();
+    closeModal('modal-connect');
+    showToast('커플 연결 완료! 🤎');
+    renderSettings();
+    updateCoupleIndicator();
+    return;
+  }
+
+  if (code.length !== 6) { showToast('6자리 코드를 입력해 주세요'); return; }
+  state.partnerCode = code.toUpperCase();
+  state.partnerName = name || '파트너';
+  state.connected = true;
+  saveState();
+  closeModal('modal-connect');
+  showToast('파트너가 연결되었어요 🤎');
+  renderSettings();
+  updateCoupleIndicator();
+}
+
+
+// ===== MOOD =====
+function saveMood(emoji) {
+  const today = new Date().toISOString().split('T')[0];
+  if (!state.moods) state.moods = [];
+  // Remove today's mood if exists
+  state.moods = state.moods.filter(m => m.date !== today);
+  state.moods.push({ date: today, emoji, name: state.myName || '나' });
+  saveState();
+  renderTodayMood();
+  showToast('오늘의 기분을 남겼어요 ' + emoji);
+  // Add notification for partner
+  addNotification('mood', `😊 ${state.myName || '나'}의 오늘 기분: ${emoji}`);
+}
+
+function renderTodayMood() {
+  const el = document.getElementById('today-mood-display');
+  if (!el) return;
+  const today = new Date().toISOString().split('T')[0];
+  const moods = (state.moods || []).filter(m => m.date === today);
+  if (!moods.length) { el.innerHTML = '<div style="font-size:12px;color:var(--text3);text-align:center;padding:4px 0">오늘 기분을 남겨보세요</div>'; return; }
+  el.innerHTML = '<div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border)">' +
+    moods.map(m =>
+      `<div style="display:flex;align-items:center;gap:4px">
+        <span style="font-size:11px;color:var(--text3)">[${m.name}]</span>
+        <span style="font-size:22px">${m.emoji}</span>
+      </div>`
+    ).join('') + '</div>';
+  // Highlight selected button
+  document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+  const myMood = moods.find(m => m.name === (state.myName || '나'));
+  if (myMood) {
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      if (btn.textContent.trim() === myMood.emoji) btn.classList.add('selected');
+    });
+  }
+}
+
+// ===== LETTERS =====
+let letterBgColor = '#4a3526';
+let letterTextColor = '#e8b898';
+
+function selectLetterColor(bg, text) {
+  letterBgColor = bg; letterTextColor = text;
+  document.querySelectorAll('.letter-color-btn').forEach(b => b.style.border = '2px solid transparent');
+  event.target.style.border = '2px solid var(--accent)';
+}
+
+function openLetterModal() {
+  document.getElementById('letter-content').value = '';
+  document.getElementById('letter-to-display').textContent = (state.partnerName || '파트너') + '에게';
+  letterBgColor = '#4a3526'; letterTextColor = '#e8b898';
+  document.getElementById('modal-letter').classList.add('open');
+}
+
+function saveLetter() {
+  const content = document.getElementById('letter-content').value.trim();
+  if (!content) { showToast('내용을 입력해 주세요'); return; }
+  if (!state.letters) state.letters = [];
+  const letter = {
+    id: Date.now().toString(),
+    from: state.myName || '나',
+    to: state.partnerName || '파트너',
+    content,
+    bgColor: letterBgColor,
+    textColor: letterTextColor,
+    read: false,
+    createdAt: new Date().toISOString()
+  };
+  state.letters.unshift(letter);
+  saveState();
+  closeModal('modal-letter');
+  showToast('편지를 보냈어요 💌');
+  addNotification('letter', `💌 ${state.myName || '나'}의 비밀편지가 도착했어요`);
+  renderLetters();
+}
+
+function renderLetters() {
+  const list = document.getElementById('letters-list');
+  if (!list) return;
+  if (!state.letters || !state.letters.length) {
+    list.innerHTML = '<div class="empty-state"><div class="emoji">💌</div><p>첫 편지를 써보세요</p></div>';
+    return;
+  }
+  list.innerHTML = state.letters.map(l => `
+    <div class="letter-card" onclick="readLetter('${l.id}')" style="background:${l.bgColor || 'var(--surface)'};cursor:pointer">
+      ${!l.read ? '<div class="letter-unread"></div>' : ''}
+      <div class="letter-from">${l.from} → ${l.to}</div>
+      <div class="letter-preview" style="color:${l.textColor || 'var(--text2)'}">
+        ${l.read ? l.content : '💌 탭하여 읽기'}
+      </div>
+      <div class="letter-time">${formatTime(l.createdAt)}</div>
+    </div>
+  `).join('');
+}
+
+function readLetter(id) {
+  const l = state.letters.find(l => l.id === id);
+  if (!l) return;
+  l.read = true;
+  saveState();
+  document.getElementById('read-letter-from').textContent = l.from + ' → ' + l.to;
+  document.getElementById('read-letter-content').textContent = l.content;
+  document.getElementById('read-letter-content').style.color = l.textColor || 'var(--text)';
+  document.getElementById('read-letter-time').textContent = new Date(l.createdAt).toLocaleString('ko');
+  document.getElementById('modal-read-letter-inner').style.background = l.bgColor || 'var(--bg2)';
+  document.getElementById('modal-read-letter').classList.add('open');
+  renderLetters();
+}
+
+// ===== BOARD TABS =====
+let currentBoardTab = 'posts';
+let selectedCouponType = 'forgive';
+
+function switchBoardTab(tab) {
+  currentBoardTab = tab;
+  const ids = {
+    posts:   { btn: 'tab-posts-btn',   panel: 'board-list' },
+    letters: { btn: 'tab-letters-btn', panel: 'letters-list' },
+    coupons: { btn: 'tab-coupons-btn', panel: 'coupons-section' }
+  };
+  Object.entries(ids).forEach(([t, {btn, panel}]) => {
+    const b = document.getElementById(btn);
+    const p = document.getElementById(panel);
+    if (!b || !p) return;
+    if (t === tab) {
+      b.style.background = 'var(--accent)'; b.style.color = 'white'; b.style.fontWeight = '600';
+      p.style.display = 'block';
+    } else {
+      b.style.background = 'transparent'; b.style.color = 'var(--text3)'; b.style.fontWeight = 'normal';
+      p.style.display = 'none';
+    }
+  });
+  const fab = document.getElementById('fab-btn');
+  if (tab === 'posts') {
+    fab.style.display = 'flex'; fab.onclick = openBoardModal;
+  } else if (tab === 'letters') {
+    fab.style.display = 'flex'; fab.onclick = openLetterModal;
+    renderLetters();
+  } else if (tab === 'coupons') {
+    fab.style.display = 'none';
+    renderWallet();
+    const el = document.getElementById('coupon-issuer');
+    if (el && !el.value) el.value = state.myName || '';
+  }
+}
+
+// ===== COUPONS =====
+function selectCouponType(type) {
+  selectedCouponType = type;
+  const fBtn = document.getElementById('coupon-type-forgive');
+  const wBtn = document.getElementById('coupon-type-wish');
+  if (!fBtn || !wBtn) return;
+  if (type === 'forgive') {
+    fBtn.style.border = '2px solid var(--accent)'; fBtn.style.background = 'rgba(200,149,106,0.15)';
+    wBtn.style.border = '2px solid var(--border)'; wBtn.style.background = 'var(--surface2)';
+  } else {
+    wBtn.style.border = '2px solid var(--gold)'; wBtn.style.background = 'rgba(212,168,75,0.15)';
+    fBtn.style.border = '2px solid var(--border)'; fBtn.style.background = 'var(--surface2)';
+  }
+}
+
+function switchCouponTab(tab) {
+  const issuePanel = document.getElementById('coupon-issue-panel');
+  const walletPanel = document.getElementById('coupon-wallet-panel');
+  const issueBtn = document.getElementById('coupon-sub-issue');
+  const walletBtn = document.getElementById('coupon-sub-wallet');
+  if (!issuePanel) return;
+  if (tab === 'issue') {
+    issuePanel.style.display = 'block'; walletPanel.style.display = 'none';
+    issueBtn.style.background = 'var(--accent)'; issueBtn.style.color = 'white';
+    walletBtn.style.background = 'var(--surface)'; walletBtn.style.color = 'var(--text3)';
+  } else {
+    walletPanel.style.display = 'block'; issuePanel.style.display = 'none';
+    walletBtn.style.background = 'var(--accent)'; walletBtn.style.color = 'white';
+    issueBtn.style.background = 'var(--surface)'; issueBtn.style.color = 'var(--text3)';
+    renderWallet();
+  }
+}
+
+function issueCoupon() {
+  const reason = document.getElementById('coupon-reason').value.trim();
+  const issuer = document.getElementById('coupon-issuer').value.trim() || state.myName || '나';
+  if (!reason) { showToast('발행 사유를 입력해 주세요'); return; }
+  if (!state.coupons) state.coupons = [];
+  const coupon = {
+    id: Date.now().toString(),
+    type: selectedCouponType,
+    reason,
+    issuer,
+    issuedAt: new Date().toISOString(),
+    used: false
+  };
+  state.coupons.unshift(coupon);
+  saveState();
+  document.getElementById('coupon-reason').value = '';
+  const label = selectedCouponType === 'forgive' ? '🕊️ 용서권' : '⭐ 소원권';
+  showToast(label + ' 발행됐어요!');
+  addNotification('coupon', '🎫 ' + issuer + '의 ' + label + ' 발행됐어요');
+  switchCouponTab('wallet');
+}
+
+function useCoupon(id) {
+  if (!confirm('이 쿠폰을 사용하시겠어요?')) return;
+  const c = (state.coupons || []).find(c => c.id === id);
+  if (!c) return;
+  c.used = true; c.usedAt = new Date().toISOString();
+  saveState(); renderWallet(); showToast('쿠폰을 사용했어요 ✓');
+}
+
+function deleteCoupon(id) {
+  if (!confirm('쿠폰을 삭제할까요?')) return;
+  state.coupons = (state.coupons || []).filter(c => c.id !== id);
+  saveState(); renderWallet(); showToast('쿠폰이 삭제됐어요');
+}
+
+function renderWallet() {
+  const coupons = state.coupons || [];
+  const myName = state.myName || '나';
+  const partnerName = state.partnerName || '파트너';
+
+  // 나 / 상대방 구분
+  const myCoupons = coupons.filter(c => c.issuer === myName || c.issuer === '나');
+  const partnerCoupons = coupons.filter(c => c.issuer !== myName && c.issuer !== '나');
+
+  const myForgives = myCoupons.filter(c => c.type === 'forgive');
+  const myWishes = myCoupons.filter(c => c.type === 'wish');
+  const partnerForgives = partnerCoupons.filter(c => c.type === 'forgive');
+  const partnerWishes = partnerCoupons.filter(c => c.type === 'wish');
+
+  const allForgives = coupons.filter(c => c.type === 'forgive');
+  const allWishes = coupons.filter(c => c.type === 'wish');
+
+  const fc = document.getElementById('forgive-count');
+  const wc = document.getElementById('wish-count');
+  if (fc) fc.textContent = allForgives.filter(c => !c.used).length;
+  if (wc) wc.textContent = allWishes.filter(c => !c.used).length;
+
+  const fList = document.getElementById('wallet-forgive-list');
+  const wList = document.getElementById('wallet-wish-list');
+
+  function sectionHTML(myCoupons, partnerCoupons, myName, partnerName, emptyMsg) {
+    let html = '';
+    if (myCoupons.length) {
+      html += '<div style="font-size:11px;color:var(--accent2);letter-spacing:1px;margin-bottom:8px;margin-top:4px">👤 ' + myName + '</div>';
+      html += myCoupons.map(couponCardHTML).join('');
+    }
+    if (partnerCoupons.length) {
+      html += '<div style="font-size:11px;color:var(--mint);letter-spacing:1px;margin-bottom:8px;margin-top:' + (myCoupons.length ? '16px' : '4px') + '">🤎 ' + partnerName + '</div>';
+      html += partnerCoupons.map(couponCardHTML).join('');
+    }
+    if (!myCoupons.length && !partnerCoupons.length) {
+      html = '<div style="color:var(--text3);font-size:13px;padding:10px 0">' + emptyMsg + '</div>';
+    }
+    return html;
+  }
+
+  if (fList) fList.innerHTML = sectionHTML(myForgives, partnerForgives, myName, partnerName, '아직 용서권이 없어요');
+  if (wList) wList.innerHTML = sectionHTML(myWishes, partnerWishes, myName, partnerName, '아직 소원권이 없어요');
+}
+
+function couponCardHTML(c) {
+  const isForgive = c.type === 'forgive';
+  const bg = isForgive ? 'linear-gradient(135deg,#3d2a1a,#5a3820)' : 'linear-gradient(135deg,#2a2a1a,#3d3820)';
+  const accentColor = isForgive ? '#e8b898' : '#d4a84b';
+  const borderColor = isForgive ? 'rgba(200,149,106,0.4)' : 'rgba(212,168,75,0.4)';
+  const emoji = isForgive ? '🕊️' : '⭐';
+  const label = isForgive ? '용서권' : '소원권';
+  const d = new Date(c.issuedAt);
+  const dateStr = d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
+  const usedBadge = c.used ? '<div style="font-size:9px;color:#b09070;margin-top:4px;background:rgba(0,0,0,0.3);padding:2px 6px;border-radius:4px">사용됨</div>' : '';
+  const cid = c.id;
+  const useBtn = c.used ? '' : `<button onclick="useCoupon('${cid}')" style="background:${accentColor};border:none;border-radius:8px;padding:7px 12px;color:#1a0a0a;font-size:11px;font-weight:700;cursor:pointer;font-family:-apple-system,sans-serif">사용</button>`;
+  const delBtn = `<button onclick="deleteCoupon('${cid}')" style="background:none;border:1px solid rgba(200,80,80,0.3);border-radius:8px;padding:7px 10px;color:#e08080;font-size:11px;cursor:pointer;font-family:-apple-system,sans-serif">삭제</button>`;
+
+  return '<div style="background:' + bg + ';border:1px solid ' + borderColor + ';border-radius:16px;margin-bottom:14px;overflow:hidden;opacity:' + (c.used ? '0.55' : '1') + ';position:relative">'
+    + '<div style="position:absolute;left:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:var(--bg);border-radius:50%;border:1px solid ' + borderColor + '"></div>'
+    + '<div style="position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:var(--bg);border-radius:50%;border:1px solid ' + borderColor + '"></div>'
+    + '<div style="display:flex;align-items:stretch">'
+    +   '<div style="width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px;border-right:2px dashed ' + borderColor + '">'
+    +     '<div style="font-size:32px">' + emoji + '</div>'
+    +     '<div style="font-size:10px;color:' + accentColor + ';font-weight:700;letter-spacing:1px;margin-top:6px;text-align:center">' + label + '</div>'
+    +     usedBadge
+    +   '</div>'
+    +   '<div style="flex:1;padding:16px 18px 16px 16px">'
+    +     '<div style="font-size:10px;color:' + accentColor + ';letter-spacing:1.5px;margin-bottom:6px;opacity:0.8">NO. ' + c.id.slice(-6) + '</div>'
+    +     '<div style="font-size:14px;color:#fff8f0;line-height:1.5;margin-bottom:10px;font-weight:500">' + c.reason + '</div>'
+    +     '<div style="display:flex;justify-content:space-between;align-items:flex-end">'
+    +       '<div><div style="font-size:10px;color:#b09070">발행인</div><div style="font-size:12px;color:' + accentColor + '">' + c.issuer + '</div><div style="font-size:10px;color:#b09070;margin-top:3px">' + dateStr + '</div></div>'
+    +       '<div style="display:flex;gap:6px">' + useBtn + delBtn + '</div>'
+    +     '</div>'
+    +   '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+// ===== NOTIFICATIONS =====
+function addNotification(type, message) {
+  if (!state.notifications) state.notifications = [];
+  state.notifications.unshift({
+    id: Date.now().toString(),
+    type,
+    message,
+    read: false,
+    createdAt: new Date().toISOString()
+  });
+  // Keep max 30
+  if (state.notifications.length > 30) state.notifications = state.notifications.slice(0, 30);
+  saveState();
+  updateNotifBadge();
+  // Show in-app toast
+  showToast('🔔 ' + message);
+}
+
+function updateNotifBadge() {
+  const badge = document.getElementById('notif-badge');
+  if (!badge) return;
+  const unread = (state.notifications || []).filter(n => !n.read).length;
+  badge.style.display = unread > 0 ? 'block' : 'none';
+}
+
+function openNotifications() {
+  const list = document.getElementById('notifications-list');
+  if (!state.notifications || !state.notifications.length) {
+    list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text3);font-size:14px">알림이 없어요</div>';
+  } else {
+    list.innerHTML = state.notifications.map(n => `
+      <div class="notif-item ${n.read ? '' : 'unread'}">
+        <div class="notif-icon">${n.type === 'letter' ? '💌' : n.type === 'mood' ? '😊' : n.type === 'schedule' ? '📅' : '🔔'}</div>
+        <div>
+          <div class="notif-text">${n.message}</div>
+          <div class="notif-time">${formatTime(n.createdAt)}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('modal-notifications').classList.add('open');
+}
+
+function clearNotifications() {
+  if (!state.notifications) return;
+  state.notifications = state.notifications.map(n => ({ ...n, read: true }));
+  saveState();
+  updateNotifBadge();
+}
+
+// ===== BOARD =====
+let currentCommentPostId = null;
+let boardPhotoData = []; // base64 array
+
+function openBoardModal() {
+  document.getElementById('board-content').value = '';
+  document.getElementById('board-photo-previews').innerHTML = '';
+  boardPhotoData = [];
+  document.getElementById('modal-board').classList.add('open');
+}
+
+function previewBoardPhotos(input) {
+  const files = Array.from(input.files);
+  boardPhotoData = [];
+  document.getElementById('board-photo-previews').innerHTML = '';
+  files.slice(0, 4).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      boardPhotoData.push(e.target.result);
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.style.cssText = 'width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--border)';
+      document.getElementById('board-photo-previews').appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function savePost() {
+  const content = document.getElementById('board-content').value.trim();
+  if (!content && boardPhotoData.length === 0) { showToast('내용이나 사진을 입력해 주세요'); return; }
+  const post = {
+    id: Date.now().toString(),
+    author: state.myName || '나',
+    emoji: state.myEmoji || '🙂',
+    content,
+    photos: [...boardPhotoData],
+    likes: [],
+    comments: [],
+    createdAt: new Date().toISOString()
+  };
+  state.posts.unshift(post);
+  saveState();
+  closeModal('modal-board');
+  showToast('게시글이 올라갔어요 🤎');
+  renderBoardScreen();
+}
+
+function deletePost(id) {
+  if (!confirm('게시글을 삭제할까요?')) return;
+  state.posts = state.posts.filter(p => p.id !== id);
+  saveState();
+  renderBoardScreen();
+}
+
+function toggleLike(id) {
+  const post = state.posts.find(p => p.id === id);
+  if (!post) return;
+  const me = state.myName || '나';
+  const idx = post.likes.indexOf(me);
+  if (idx === -1) post.likes.push(me);
+  else post.likes.splice(idx, 1);
+  saveState();
+  renderBoardScreen();
+}
+
+function openComments(id) {
+  currentCommentPostId = id;
+  document.getElementById('comment-input').value = '';
+  renderComments();
+  document.getElementById('modal-comment').classList.add('open');
+  setTimeout(() => document.getElementById('comment-input').focus(), 300);
+}
+
+function renderComments() {
+  const post = state.posts.find(p => p.id === currentCommentPostId);
+  if (!post) return;
+  document.getElementById('comment-modal-title').textContent = `댓글 ${post.comments.length}개`;
+  const list = document.getElementById('comment-list');
+  if (!post.comments.length) {
+    list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text3);font-size:13px">첫 댓글을 남겨보세요 🤎</div>';
+    return;
+  }
+  list.innerHTML = post.comments.map(c => `
+    <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:20px;width:32px;height:32px;background:var(--surface2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">${c.emoji || '🙂'}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;color:var(--accent2);font-weight:600;margin-bottom:3px">${c.author}</div>
+        <div style="font-size:13px;color:var(--text);line-height:1.5;word-break:break-all">${c.text}</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:4px">${formatTime(c.createdAt)}</div>
+      </div>
+      <button onclick="deleteComment('${currentCommentPostId}','${c.id}')" style="background:none;border:none;color:var(--text3);font-size:13px;cursor:pointer;padding:2px 4px">✕</button>
+    </div>
+  `).join('');
+}
+
+function saveComment() {
+  const text = document.getElementById('comment-input').value.trim();
+  if (!text) return;
+  const post = state.posts.find(p => p.id === currentCommentPostId);
+  if (!post) return;
+  post.comments.push({
+    id: Date.now().toString(),
+    author: state.myName || '나',
+    emoji: state.myEmoji || '🙂',
+    text,
+    createdAt: new Date().toISOString()
+  });
+  document.getElementById('comment-input').value = '';
+  saveState();
+  renderComments();
+  renderBoardScreen();
+}
+
+function deleteComment(postId, commentId) {
+  const post = state.posts.find(p => p.id === postId);
+  if (!post) return;
+  post.comments = post.comments.filter(c => c.id !== commentId);
+  saveState();
+  renderComments();
+  renderBoardScreen();
+}
+
+function openImgViewer(src) {
+  document.getElementById('img-viewer-img').src = src;
+  document.getElementById('img-viewer').classList.add('open');
+}
+
+function closeImgViewer() {
+  document.getElementById('img-viewer').classList.remove('open');
+}
+
+function formatTime(iso) {
+  const d = new Date(iso);
+  const now = new Date();
+  const diff = Math.floor((now - d) / 60000);
+  if (diff < 1) return '방금';
+  if (diff < 60) return `${diff}분 전`;
+  if (diff < 1440) return `${Math.floor(diff/60)}시간 전`;
+  return `${d.getMonth()+1}/${d.getDate()}`;
+}
+
+function renderBoardScreen() {
+  const list = document.getElementById('board-list');
+  if (!list) return;
+  if (!state.posts || !state.posts.length) {
+    list.innerHTML = '<div class="empty-state"><div class="emoji">🖼️</div><p>첫 번째 게시글을 남겨보세요</p></div>';
+    return;
+  }
+  const me = state.myName || '나';
+  list.innerHTML = state.posts.map(post => {
+    const liked = post.likes.includes(me);
+    let photoHtml = '';
+    if (post.photos && post.photos.length > 0) {
+      const cls = post.photos.length === 1 ? 'single' : 'multi';
+      photoHtml = `<div class="post-images ${cls}">` +
+        post.photos.map(src => `<img src="${src}" onclick="openImgViewer('${src}')" loading="lazy">`).join('') +
+        '</div>';
+    }
+    return `<div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">${post.emoji || '🙂'}</div>
+        <div class="post-meta">
+          <div class="post-name">${post.author}</div>
+          <div class="post-time">${formatTime(post.createdAt)}</div>
+        </div>
+        <button class="post-delete" onclick="deletePost('${post.id}')">···</button>
+      </div>
+      ${post.content ? `<div class="post-content">${post.content}</div>` : ''}
+      ${photoHtml}
+      <div class="post-footer">
+        <button class="post-action-btn ${liked ? 'liked' : ''}" onclick="toggleLike('${post.id}')">
+          ${liked ? '❤️' : '🤍'} ${post.likes.length || ''}
+        </button>
+        <button class="post-action-btn" onclick="openComments('${post.id}')">
+          💬 ${post.comments.length || ''}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== UTILS =====
+// 한국어 조사 자동 선택 (이/가, 은/는, 을/를)
+function josa(name, type) {
+  if (!name) return '';
+  const last = name.charCodeAt(name.length - 1);
+  const hasBatchim = (last - 0xAC00) % 28 !== 0;
+  if (type === '이가') return hasBatchim ? '이' : '가';
+  if (type === '은는') return hasBatchim ? '은' : '는';
+  if (type === '을를') return hasBatchim ? '을' : '를';
+  return '';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function copyCode() {
+  navigator.clipboard?.writeText(state.myCode).catch(() => {});
+  showToast(`코드 복사: ${state.myCode}`);
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function clearAll() {
+  if (confirm('모든 데이터를 초기화하시겠어요?')) {
+    localStorage.removeItem('couple-app-state');
+    location.reload();
+  }
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// ===== START =====
+init();
+updateShareBadge();
+</script>
+
+<!-- COUPLE CONNECTED CELEBRATION -->
+<div id="connect-celebration" style="display:none;position:fixed;inset:0;background:rgba(20,10,5,0.97);z-index:9000;flex-direction:column;align-items:center;justify-content:center;animation:fadeIn 0.4s ease">
+  <div class="celebration-hearts" style="margin-bottom:24px;text-align:center"></div>
+  <div style="font-size:28px;font-weight:700;color:var(--text);margin-bottom:10px;text-align:center">연결됐어요!</div>
+  <div style="font-size:16px;color:var(--text3);text-align:center;margin-bottom:6px">
+    <span id="celebration-partner" style="color:var(--accent2)"></span>님과 커플이 됐어요 🤎
+  </div>
+  <div style="font-size:13px;color:var(--text3);margin-top:8px">잠시 후 홈으로 이동해요...</div>
+</div>
+
+<style>
+@keyframes floatUp {
+  0% { opacity:0; transform: translateY(20px) scale(0.5); }
+  40% { opacity:1; transform: translateY(-10px) scale(1.2); }
+  100% { opacity:0.3; transform: translateY(-40px) scale(1); }
+}
+</style>
+</body>
+</html>
